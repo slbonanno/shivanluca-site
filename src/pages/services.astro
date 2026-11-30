@@ -47,10 +47,13 @@ const rows = [
           {p.popular && <p class="flag">Most popular</p>}
           <h3>{p.name}</h3>
           <p class="price">{p.price}</p>
+          <p class="hrs">{p.hours}</p>
+          <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
         </div>
       ))}
     </div>
-    <p class="center-p"><a href={L.weddingPdf}>Full package details (PDF)</a></p>
+    <p class="center-p">{site.wedding.notes}</p>
+    <p class="center-p"><a class="btn btn-pill" href={L.weddingPdf}>Download the wedding one-sheet (PDF)</a></p>
   </section>
 
   <section id="reviews" class="container band">
@@ -104,7 +107,10 @@ const rows = [
   .packages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
   .pkg { background: #fff; color: var(--ink); padding: 1.5rem; border-top: 6px solid var(--peach); }
   .pkg.pop { border-top-color: var(--brown); }
-  .pkg h3 { font-size: 1.05rem; }
+  .pkg h3 { font-size: 1.05rem; min-height: 2.6em; }
+  .hrs { font-weight: bold; color: var(--slate); margin: 0 0 .6rem; }
+  .pkg ul { margin: 0; padding-left: 1.1em; font-size: .9rem; }
+  .pkg li { margin-bottom: .35rem; }
   .flag { font-size: .8rem; color: var(--brown); margin: 0 0 .25rem; }
   .price { font: 400 2.2rem var(--head); color: var(--brown); margin: 0; }
   @media (max-width: 46rem) { .packages { grid-template-columns: 1fr; } }

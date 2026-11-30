@@ -111,7 +111,7 @@
     "rate": "Starting at $500 for a 2-hour event",
     "catalogSize": "600+",
     "songCatalogPdf": "https://www.shivanluca.com/_files/ugd/eb8177_a61f14d5132447b4ae225cadc7878b05.pdf",
-    "weddingPdf": "https://www.shivanluca.com/_files/ugd/eb8177_76cd8a32010c4c71adf8ed6ec42b03a8.pdf"
+    "weddingPdf": "/files/shivan-luca-wedding-packages.pdf"
   },
   "interviews": [
     {
@@ -197,6 +197,16 @@
   },
   "gallery": [
     {
+      "src": "/images/gallery/rooftop-sunset.jpg",
+      "thumb": "/images/gallery/rooftop-sunset-t.jpg",
+      "alt": "Sunset rooftop set with a crescent moon over the city"
+    },
+    {
+      "src": "/images/gallery/garden.jpg",
+      "thumb": "/images/gallery/garden-t.jpg",
+      "alt": "Playing an outdoor garden party under white fringed umbrellas"
+    },
+    {
       "src": "/images/gallery/p5.jpg",
       "thumb": "/images/gallery/p5-t.jpg",
       "alt": "Singing with acoustic guitar on a sunny Los Angeles rooftop"
@@ -225,25 +235,83 @@
       "src": "/images/gallery/p1.jpg",
       "thumb": "/images/gallery/p1-t.jpg",
       "alt": "Smiling under the canopy before an outdoor set"
+    },
+    {
+      "src": "/images/gallery/wedding-mirror.jpg",
+      "thumb": "/images/gallery/wedding-mirror-t.jpg",
+      "alt": "Ready to play a wedding reception under hanging white flowers"
+    },
+    {
+      "src": "/images/gallery/wedding-singing.jpg",
+      "thumb": "/images/gallery/wedding-singing-t.jpg",
+      "alt": "Singing at a wedding reception in a suit and tie"
+    },
+    {
+      "src": "/images/gallery/woodshed.jpg",
+      "thumb": "/images/gallery/woodshed-t.jpg",
+      "alt": "Live set on a starlit stage at a listening room"
+    },
+    {
+      "src": "/images/gallery/party-stage.jpg",
+      "thumb": "/images/gallery/party-stage-t.jpg",
+      "alt": "Stage set up beside a vintage truck for a 50th birthday party"
+    },
+    {
+      "src": "/images/gallery/house.jpg",
+      "thumb": "/images/gallery/house-t.jpg",
+      "alt": "Smiling mid-song at a private house concert"
+    },
+    {
+      "src": "/images/gallery/portrait-garden.jpg",
+      "thumb": "/images/gallery/portrait-garden-t.jpg",
+      "alt": "Portrait with acoustic guitar in a rose garden"
+    },
+    {
+      "src": "/images/gallery/club-2016.jpg",
+      "thumb": "/images/gallery/club-2016-t.jpg",
+      "alt": "Singing in a dim club with an acoustic guitar"
     }
   ],
   "pastVenues": "Bay Street, Rivian, Kaiser, Sprouts, country clubs, and the El Cerrito, Emeryville, Diablo Valley and San Mateo farmers markets",
   "wedding": {
     "packages": [
       {
-        "name": "The Ceremony",
-        "price": "$1,200"
+        "name": "The ceremony",
+        "price": "$2,000",
+        "hours": "Up to 2 hours",
+        "items": [
+          "Live guitar and vocals for the prelude, processional and recessional",
+          "Sound system for vocals and guitar",
+          "Up to 3 requested songs learned for you",
+          "Planning call to map the music to each moment"
+        ]
       },
       {
         "name": "Ceremony and cocktail hour",
-        "price": "$1,950",
-        "popular": true
+        "price": "$3,500",
+        "popular": true,
+        "hours": "Up to 4 hours",
+        "items": [
+          "Everything in The ceremony",
+          "Professional sound system and microphone for toasts",
+          "Introductions and announcements (MC)",
+          "Live and recorded music through cocktail hour",
+          "Up to 6 requested songs learned for you"
+        ]
       },
       {
         "name": "The full celebration",
-        "price": "$3,200"
+        "price": "From $5,000",
+        "hours": "6 hours or more",
+        "items": [
+          "Everything in Ceremony and cocktail hour",
+          "Live and recorded music through dinner and dancing",
+          "First dance and special moments, live",
+          "More than 6 requested songs learned for you"
+        ]
       }
-    ]
+    ],
+    "notes": "Within about 150 miles of Oakland, travel is included. Farther out, I quote travel separately. Every wedding is different, so ask about anything you have in mind."
   },
   "reviewLinks": [
     {

@@ -53,17 +53,12 @@ const released = new Date() >= new Date(a.releaseDate + 'T00:00:00-08:00');
     </section>
   ))}
 
-  <section class="container band singles">
-    <h2>Singles</h2>
-    <ul class="single-list">{site.singles.map((x) => <li><a href={`https://open.spotify.com/album/${x.spotifyId}`}>{x.title}</a></li>)}</ul>
-  </section>
-
   <section class="container band licensing">
     <div class="panel sky lic">
       <div>
         <h2>Licensing</h2>
-        <p>I write, record and produce my originals at home and own 100% of the rights, so licensing is one conversation. Start with the sync-ready playlist, then email me about your project.</p>
-        <p><a class="btn btn-navy" href={site.links.syncPlaylist}>Sync-ready playlist</a> <a class="btn btn-line" href={`mailto:${site.email}?subject=Licensing`}>Ask about licensing</a></p>
+        <p>I write, record and produce my originals at home and own 100% of the rights, so licensing is one conversation. Email me about your project.</p>
+        <p><a class="btn btn-line" href={`mailto:${site.email}?subject=Licensing`}>Ask about licensing</a></p>
       </div>
       <EmailSignup heading="Get new releases by email" />
     </div>
@@ -101,10 +96,6 @@ const released = new Date() >= new Date(a.releaseDate + 'T00:00:00-08:00');
   .live-card .btn { color: var(--mint); }
   @media (max-width: 46rem) { .live-card { grid-template-columns: 1fr; } }
   .listen-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; padding-block: 1.25rem; }
-  .singles h2 { text-align: center; }
-  .single-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
-  .single-list a { display: block; padding: .5rem .9rem; border: 1px solid var(--dusk); color: var(--fog); text-decoration: none; }
-  .single-list a:hover { background: var(--night-2); }
   .lic { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: start; }
   @media (max-width: 44rem) { .lic { grid-template-columns: 1fr; } }
 </style>
