@@ -259,7 +259,21 @@
         "title": "Live set clip"
       }
     ],
-    "shorts": []
+    "shorts": [],
+    "featured": [
+      {
+        "id": "V74W1CvUycg",
+        "title": "Live looping “Teenage Dream” at The Shop Pizza + Cocktails"
+      },
+      {
+        "id": "jU85MW4sa-k",
+        "title": "“Don't Go” live at Kulak's Woodshed"
+      },
+      {
+        "id": "bBOvFFQX4W8",
+        "title": "“Soothe the Soothesayers”"
+      }
+    ]
   },
   "gallery": [
     {

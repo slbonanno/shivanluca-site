@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icons from '../components/Icons.astro';
 import Photo from '../components/Photo.astro';
+import YouTube from '../components/YouTube.astro';
 import Reviews from '../components/Reviews.astro';
 import site from '../data/site.json';
 const a = site.album;
@@ -39,6 +40,13 @@ const albumLink = released && a.listen ? a.listen : a.presave;
     </a>
   </section>
 
+  <section class="container band watch">
+    <h2>Watch</h2>
+    <div class="watch-main"><YouTube id={site.videos.promo} title="Shivan Luca, singer and guitarist for hire, San Francisco Bay Area" /></div>
+    <div class="watch-grid">{site.videos.featured.map((v) => <figure><YouTube id={v.id} title={v.title} /><figcaption>{v.title}</figcaption></figure>)}</div>
+    <p class="watch-more"><a class="btn btn-pill" href="/live#videos">More live videos</a></p>
+  </section>
+
   <section class="reviews band">
     <div class="container">
       <a class="btn btn-review" href="/services#reviews">Leave a review</a>
@@ -67,4 +75,11 @@ const albumLink = released && a.listen ? a.listen : a.presave;
   .reviews figure { margin: 1.5rem auto 0; max-width: 46rem; }
   .reviews blockquote { margin: 0; font: 400 clamp(1.25rem, 2.6vw, 1.75rem)/1.45 var(--head); }
   .reviews figcaption { margin-top: 1rem; font: 500 0.9rem var(--head); letter-spacing: 0.15em; }
+  .watch h2 { text-align: center; }
+  .watch-main { max-width: 52rem; margin: 0 auto 1.5rem; }
+  .watch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .watch-grid figure { margin: 0; }
+  .watch-grid figcaption { font-size: .85rem; margin-top: .4rem; color: var(--mist); }
+  .watch-more { text-align: center; margin: 1.5rem auto 0; }
+  @media (max-width: 46rem) { .watch-grid { grid-template-columns: 1fr; } }
 </style>

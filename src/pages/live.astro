@@ -44,8 +44,10 @@ const slots = site.gallery.length ? site.gallery : Array.from({ length: 8 }, () 
   <section class="container" style="padding-bottom:2rem">
     <div class="video-frame"><YouTube id={site.videos.promo} title="Shivan Luca, singer and guitarist for hire, San Francisco Bay Area" /></div>
   </section>
-  <section class="container band" style="padding-top:1rem">
-    <h2 class="center">More live videos</h2>
+  <section id="videos" class="container band" style="padding-top:1rem">
+    <h2 class="center">Full songs</h2>
+    <div class="full-grid">{site.videos.featured.map((v) => <figure><YouTube id={v.id} title={v.title} /><figcaption>{v.title}</figcaption></figure>)}</div>
+    <h2 class="center" style="margin-top:2.5rem">More live videos</h2>
     <div class="vid-grid">{site.videos.live.map((v) => <figure><YouTube id={v.id} title={v.title} vertical /><figcaption>{v.title}</figcaption></figure>)}</div>
     <p class="center" style="margin-top:1.5rem"><a class="btn btn-pill" href={site.links.youtube}>More on YouTube</a></p>
   </section>
@@ -72,6 +74,10 @@ const slots = site.gallery.length ? site.gallery : Array.from({ length: 8 }, () 
   .vid-grid figcaption { font-size: .9rem; margin-top: .4rem; color: var(--mist); }
   .center { text-align: center; }
   .video-frame { background: var(--dusk); padding: 0.75rem; }
+  .full-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .full-grid figure { margin: 0; }
+  .full-grid figcaption { font-size: .85rem; margin-top: .4rem; }
+  @media (max-width: 46rem) { .full-grid { grid-template-columns: 1fr; } }
 </style>
 <script>
   const thumbs = [...document.querySelectorAll('.thumb')];
