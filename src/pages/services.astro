@@ -7,8 +7,8 @@ import Reviews from '../components/Reviews.astro';
 import site from '../data/site.json';
 const L = site.live;
 const rows = [
-  { h: 'Parties and events', img: '/images/services-parties.jpg', clip: '/video/services-parties.mp4', alt: 'Shivan performing at an outdoor community event', body: `${L.rate}, within about 150 miles of Oakland, with lower rates for longer bookings. I play a mix of covers and originals across top 40, adult contemporary, rock, country, R&B and classics. Browse the catalog below and send requests. With enough notice, I'm happy to learn a special song or two.`, cta: ['Song catalog', '/catalog'] },
-  { h: 'Weddings', img: '/images/services-weddings.jpg', alt: 'Shivan with his guitar and PA at a wedding venue', body: 'Special songs for the processional and key moments of the ceremony, plus live and recorded music through cocktail hour and the reception. I love working with couples to bring the music they envision to life.', cta: ['Wedding packages', '#weddings'] },
+  { h: 'Parties and events', img: '/images/services-parties.jpg', alt: 'Shivan performing at an outdoor community event', body: `${L.rate}, within about 150 miles of Oakland, with lower rates for longer bookings. I play a mix of covers and originals across top 40, adult contemporary, rock, country, R&B and classics. Browse the catalog below and send requests. With enough notice, I'm happy to learn a special song or two.`, cta: ['Song catalog', '/catalog'] },
+  { h: 'Weddings', img: '/images/services-weddings.jpg', clip: '/video/services-weddings.mp4', alt: 'Shivan with his guitar and PA at a wedding venue', body: 'Special songs for the processional and key moments of the ceremony, plus live and recorded music through cocktail hour and the reception. I love working with couples to bring the music they envision to life.', cta: ['Wedding packages', '#weddings'] },
   { h: 'Custom songs', img: '/images/services-custom.jpg', alt: 'Shivan with his guitar before an outdoor set', body: "I love writing songs. If you have an idea you'd like to bring to life, or want a song written for someone special, get in touch.", cta: ['Ask about a song', `mailto:${site.email}?subject=Custom%20song`] },
 ];
 ---
@@ -31,7 +31,7 @@ const rows = [
   <section class="zigzag">
     {rows.map((r, i) => (
       <div class={`zz ${i % 2 ? 'rev' : ''}`}>
-        {r.clip ? <Loop src={r.clip} poster={r.img} alt={r.alt} ar="4/3" /> : <Photo src={r.img} alt={r.alt} ar="4/3" label="Photo coming" />}
+        {r.clip ? <Loop src={r.clip} poster={r.clip.replace(".mp4", ".jpg")} alt={r.alt} ar="4/3" /> : <Photo src={r.img} alt={r.alt} ar="4/3" label="Photo coming" />}
         <div class="zz-text">
           <h2>{r.h}</h2>
           <p>{r.body}</p>
