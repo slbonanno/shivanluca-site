@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
+import Loop from '../../components/Loop.astro';
 import site from '../../data/site.json';
 import Icons from '../../components/Icons.astro';
 import EmailSignup from '../../components/EmailSignup.astro';
@@ -8,7 +9,7 @@ const a = site.album;
 const released = new Date() >= new Date(a.releaseDate + 'T00:00:00-08:00');
 ---
 <Base title="Music" description="Albums by Shivan Luca: Softest Throes (Dec 18, 2026), Colors and Windows, The Valley of Kings, The Isle of Apples and The Eleventh Quarry.">
-  <Photo src="/images/music-hero.jpg" alt="Shivan Luca sitting with an acoustic guitar" ar="16/7" label="Hero photo coming" />
+  <Loop src="/video/music-hero.mp4" poster="/images/music-hero.jpg" alt="Shivan Luca playing acoustic guitar" ar="16/7" label="Hero photo coming" />
   <p class="tagline">Independent singer-songwriter <span aria-hidden="true">●</span> producer <span aria-hidden="true">●</span> performer</p>
   <nav class="listen-bar container" aria-label="Listen on">
     <a class="btn btn-pill" href={site.links.spotify}>Spotify</a>
@@ -72,7 +73,7 @@ const released = new Date() >= new Date(a.releaseDate + 'T00:00:00-08:00');
         <p>I perform solo with guitar, voice and loop pedal at restaurants, bars, storefronts, private and corporate events, with {site.live.catalogSize} original and cover songs from the '60s to today.</p>
         <a class="btn btn-line" href="/services">Book me for an event</a>
       </div>
-      <Photo src="/images/live-stage.jpg" alt="Rooftop evening set under string lights" ar="3/4" label="Photo coming" />
+      <Loop src="/video/live-card.mp4" poster="/images/live-stage.jpg" alt="Shivan performing a live set" ar="3/4" />
     </div>
   </section>
 </Base>

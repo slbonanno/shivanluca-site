@@ -1,0 +1,24 @@
+---
+// Silent looping clip in place of a photo. Falls back to the photo until the clip file exists.
+import fs from 'node:fs';
+import Photo from './Photo.astro';
+const { src, poster, alt = '', ar = '4/3', class: cls = '', label = 'Photo coming' } = Astro.props;
+const hasClip = src && fs.existsSync('public' + src);
+---
+{hasClip ? (
+  <video class={`loop ${cls}`} style={`aspect-ratio:${ar}`} src={src} poster={poster} muted autoplay loop playsinline preload="metadata" aria-label={alt} disablepictureinpicture></video>
+) : (
+  <Photo src={poster} alt={alt} ar={ar} class={cls} label={label} />
+)}
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const vids = document.querySelectorAll<HTMLVideoElement>('video.loop');
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target as HTMLVideoElement;
+    if (e.isIntersecting && !still.matches) v.play().catch(() => {}); else v.pause();
+  }), { threshold: 0.15 });
+  vids.forEach((v) => { if (still.matches) v.removeAttribute('autoplay'); io.observe(v); });
+</script>
+<style>
+  .loop { width: 100%; object-fit: cover; display: block; background: var(--night-2); }
+</style>
