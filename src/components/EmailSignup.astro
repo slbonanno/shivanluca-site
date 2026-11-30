@@ -11,7 +11,6 @@ const action = E.kitFormId ? `https://app.kit.com/forms/${E.kitFormId}/subscript
   <form class="signup-form" method="post" action={action ?? `mailto:${site.email}`} data-kit={action ? '1' : ''} enctype={action ? undefined : 'text/plain'}>
     <label for={uid}>Email address</label>
     <input id={uid} name="email_address" type="email" autocomplete="email" placeholder="you@example.com" required />
-    <input name="fields[source]" type="hidden" value="website" />
     <button class="btn btn-lime" type="submit">Sign up</button>
   </form>
   <p class="signup-note" role="status" aria-live="polite">You can unsubscribe anytime.</p>
