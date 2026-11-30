@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icons from '../components/Icons.astro';
 import Photo from '../components/Photo.astro';
+import EmailSignup from '../components/EmailSignup.astro';
 import site from '../data/site.json';
 ---
 <Base title="About" description="Shivan Luca is an Oakland singer-songwriter, producer and live performer who also works as a scientist in the Bay Area.">
@@ -52,17 +53,9 @@ import site from '../data/site.json';
         <h2>Contact</h2>
         <hr class="rule" />
         <p><strong>Direct inquiries</strong><br /><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a></p>
-        <div class="signup" id="emaillist">
-          <h3>Join my email list</h3>
-          <p class="small">New songs and shows, a few emails a year.</p>
-          <form class="signup-form" action="#" onsubmit="return false">
-            <label for="em">Email</label>
-            <input id="em" type="email" placeholder="you@example.com" required />
-            <button class="btn btn-navy" type="submit">Join email list</button>
-          </form>
-        </div>
+        <EmailSignup heading="Join my email list" />
       </div>
-      <Photo src="/images/contact-art.jpg" alt="Abstract painted road artwork" label="Artwork coming" />
+      <Photo src="/images/contact-art.jpg" alt="Shivan singing with guitar at a community event" label="Photo coming" />
     </div>
   </section>
 </Base>

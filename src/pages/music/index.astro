@@ -2,12 +2,21 @@
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import site from '../../data/site.json';
+import Icons from '../../components/Icons.astro';
+import EmailSignup from '../../components/EmailSignup.astro';
 const a = site.album;
 const released = new Date() >= new Date(a.releaseDate + 'T00:00:00-08:00');
 ---
 <Base title="Music" description="Albums by Shivan Luca: Softest Throes (Dec 18, 2026), Colors and Windows, The Valley of Kings, The Isle of Apples and The Eleventh Quarry.">
   <Photo src="/images/music-hero.jpg" alt="Shivan Luca sitting with an acoustic guitar" ar="16/7" label="Hero photo coming" />
   <p class="tagline">Independent singer-songwriter <span aria-hidden="true">●</span> producer <span aria-hidden="true">●</span> performer</p>
+  <nav class="listen-bar container" aria-label="Listen on">
+    <a class="btn btn-pill" href={site.links.spotify}>Spotify</a>
+    <a class="btn btn-pill" href={site.links.applemusic}>Apple Music</a>
+    <a class="btn btn-pill" href={site.links.amazon}>Amazon Music</a>
+    <a class="btn btn-pill" href={site.links.youtube}>YouTube</a>
+    <a class="btn btn-pill" href={site.links.soundcloud}>SoundCloud</a>
+  </nav>
 
   <section id="softest-throes" class="album" style={`--t1:${a.tint[0]};--t2:${a.tint[1]};--ink:#fff`}>
     <div class="container album-grid">
@@ -44,6 +53,22 @@ const released = new Date() >= new Date(a.releaseDate + 'T00:00:00-08:00');
     </section>
   ))}
 
+  <section class="container band singles">
+    <h2>Singles</h2>
+    <ul class="single-list">{site.singles.map((x) => <li><a href={`https://open.spotify.com/album/${x.spotifyId}`}>{x.title}</a></li>)}</ul>
+  </section>
+
+  <section class="container band licensing">
+    <div class="panel sky lic">
+      <div>
+        <h2>Licensing</h2>
+        <p>I write, record and produce my originals at home and own 100% of the rights, so licensing is one conversation. Start with the sync-ready playlist, then email me about your project.</p>
+        <p><a class="btn btn-navy" href={site.links.syncPlaylist}>Sync-ready playlist</a> <a class="btn btn-line" href={`mailto:${site.email}?subject=Licensing`}>Ask about licensing</a></p>
+      </div>
+      <EmailSignup heading="Get new releases by email" />
+    </div>
+  </section>
+
   <section class="container band">
     <div class="live-card">
       <div>
@@ -52,7 +77,7 @@ const released = new Date() >= new Date(a.releaseDate + 'T00:00:00-08:00');
         <p>I perform solo with guitar, voice and loop pedal at restaurants, bars, storefronts, private and corporate events, with {site.live.catalogSize} original and cover songs from the '60s to today.</p>
         <a class="btn btn-line" href="/services">Book me for an event</a>
       </div>
-      <Photo src="/images/live-stage.jpg" alt="Stage with drum kit under purple lights" ar="3/4" label="Photo coming" />
+      <Photo src="/images/live-stage.jpg" alt="Rooftop evening set under string lights" ar="3/4" label="Photo coming" />
     </div>
   </section>
 </Base>
@@ -75,4 +100,11 @@ const released = new Date() >= new Date(a.releaseDate + 'T00:00:00-08:00');
   .live-card .sub { font: 400 1.25rem var(--head); text-transform: uppercase; color: var(--mint); }
   .live-card .btn { color: var(--mint); }
   @media (max-width: 46rem) { .live-card { grid-template-columns: 1fr; } }
+  .listen-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; padding-block: 1.25rem; }
+  .singles h2 { text-align: center; }
+  .single-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+  .single-list a { display: block; padding: .5rem .9rem; border: 1px solid var(--dusk); color: var(--fog); text-decoration: none; }
+  .single-list a:hover { background: var(--night-2); }
+  .lic { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: start; }
+  @media (max-width: 44rem) { .lic { grid-template-columns: 1fr; } }
 </style>

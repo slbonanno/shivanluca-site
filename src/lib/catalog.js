@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 
-const CSV_URL = process.env.CATALOG_CSV_URL || '';
+const CSV_URL = process.env.CATALOG_CSV_URL || 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQScqsBrtgH-6d4k79fBHW7VypD0YdfSDweP5pvh8hQhQQs_RcohtSmwdlxkWsCPkgAwC-E5LrYw-Ua/pub?gid=245164647&single=true&output=csv';
 const FALLBACK = 'src/data/songs.json';
 
 function parseCSV(text) {

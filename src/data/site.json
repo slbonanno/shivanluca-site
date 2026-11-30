@@ -72,7 +72,7 @@
     {
       "title": "The Isle of Apples",
       "kind": "Album",
-      "spotifyId": "",
+      "spotifyId": "3sOkuw0tpZmqqvCpmBYlW8",
       "cover": "/images/isle-of-apples.jpg",
       "tint": [
         "#6e5058",
@@ -84,7 +84,7 @@
     {
       "title": "The Eleventh Quarry",
       "kind": "EP",
-      "spotifyId": "",
+      "spotifyId": "06HTwIGnPOp6xEERj0VFKj",
       "cover": "/images/eleventh-quarry.jpg",
       "tint": [
         "#1f2a3c",
@@ -92,6 +92,18 @@
       ],
       "ink": "#d7dfeb",
       "note": "From the vault: a chase for something elusive, from soulful ballads to indie pop. Each track stands alone and is part of a greater picture."
+    },
+    {
+      "title": "Albero Della Vita",
+      "kind": "Album",
+      "spotifyId": "6JIQEV7oNhyFGBsEFMYpeQ",
+      "cover": "",
+      "tint": [
+        "#3a4658",
+        "#7f8ea8"
+      ],
+      "ink": "#eef1f6",
+      "note": "Eleven songs from 2020."
     }
   ],
   "shows": [],
@@ -157,29 +169,64 @@
     ],
     "live": [
       {
-        "id": "V74W1CvUycg",
-        "title": "Teenage Dream, live loop"
+        "id": "O6ALRscfPxc",
+        "title": "Live at Menlo Tavern"
       },
       {
-        "id": "jU85MW4sa-k",
-        "title": "Don't Go, live at Kulak's"
+        "id": "1gA7U1Hmjtc",
+        "title": "Live set clip"
       },
       {
-        "id": "1Qzhs62odwc",
-        "title": "Live performance"
+        "id": "hmY9eL4W-nE",
+        "title": "Live set clip"
       },
       {
-        "id": "bBOvFFQX4W8",
-        "title": "Soothe the Soothesayers"
+        "id": "TbbMYBtqshw",
+        "title": "Live set clip"
+      },
+      {
+        "id": "Yw0Q4YOW98M",
+        "title": "Live set clip"
+      },
+      {
+        "id": "g0Z78IifwPo",
+        "title": "Live set clip"
       }
     ],
-    "shorts": [
-      "1gA7U1Hmjtc",
-      "5iMgQZ5lTEE",
-      "hmY9eL4W-nE"
-    ]
+    "shorts": []
   },
-  "gallery": [],
+  "gallery": [
+    {
+      "src": "/images/gallery/p5.jpg",
+      "thumb": "/images/gallery/p5-t.jpg",
+      "alt": "Singing with acoustic guitar on a sunny Los Angeles rooftop"
+    },
+    {
+      "src": "/images/gallery/p4.jpg",
+      "thumb": "/images/gallery/p4-t.jpg",
+      "alt": "Rooftop evening set under string lights"
+    },
+    {
+      "src": "/images/gallery/p3.jpg",
+      "thumb": "/images/gallery/p3-t.jpg",
+      "alt": "Wedding set beneath hanging white florals"
+    },
+    {
+      "src": "/images/gallery/p6.jpg",
+      "thumb": "/images/gallery/p6-t.jpg",
+      "alt": "Performing at the EAH Housing Pointe on La Brea opening"
+    },
+    {
+      "src": "/images/gallery/pr3.jpg",
+      "thumb": "/images/gallery/pr3-t.jpg",
+      "alt": "Playing a Taylor acoustic on garden steps"
+    },
+    {
+      "src": "/images/gallery/p1.jpg",
+      "thumb": "/images/gallery/p1-t.jpg",
+      "alt": "Smiling under the canopy before an outdoor set"
+    }
+  ],
   "pastVenues": "Bay Street, Rivian, Kaiser, Sprouts, country clubs, and the El Cerrito, Emeryville, Diablo Valley and San Mateo farmers markets",
   "wedding": {
     "packages": [
@@ -223,5 +270,72 @@
       "name": "Zola",
       "url": "https://www.zola.com/inspire/public-recommendations/d4b45b09-9a3e-43cb-b210-f3c2c246404c"
     }
-  ]
+  ],
+  "singles": [
+    {
+      "title": "Summer Flowers (Remix)",
+      "spotifyId": "11LdJ1CAb0BPKpOOWKtTcE"
+    },
+    {
+      "title": "Sotto'l Sole",
+      "spotifyId": "1kaBpffecs50Y69o0epmhl"
+    },
+    {
+      "title": "Cocoa Mug",
+      "spotifyId": "6wX3qPNrVDkooR19kwr9Gf"
+    },
+    {
+      "title": "Every Day",
+      "spotifyId": "7gvWreSZ5QAiEzPl5AVOT0"
+    },
+    {
+      "title": "If You Don't Mean It",
+      "spotifyId": "7piJwQvN5TWcjofC7Jrpgz"
+    },
+    {
+      "title": "Buy My Freedom",
+      "spotifyId": "4Ikl2RSKSrZnikL8zDPI5G"
+    },
+    {
+      "title": "Would You Be",
+      "spotifyId": "4YPFA4lusaT8NN7gryF5eb"
+    },
+    {
+      "title": "Hands",
+      "spotifyId": "0WXhEKQbPonEpKuLYw99QR"
+    },
+    {
+      "title": "Magic In The Dark",
+      "spotifyId": "36oz2ispNWGZrfzJb95NlP"
+    },
+    {
+      "title": "Tanning Hides",
+      "spotifyId": "7trqYQ8R80rYa8c3dKD5Dv"
+    },
+    {
+      "title": "This Christmas",
+      "spotifyId": "0ayDjUhBBJM49TM7EM1Z9H"
+    },
+    {
+      "title": "Too Late",
+      "spotifyId": "74xCkOugSas82pJEonumq9"
+    },
+    {
+      "title": "All We Need for Love",
+      "spotifyId": "1enYDpxTThNUG821p5B9Wq"
+    },
+    {
+      "title": "Don't Go",
+      "spotifyId": "2OYuXZBhQarakhFW7LyleT"
+    },
+    {
+      "title": "Jeannie (Acoustic)",
+      "spotifyId": "637VMQerx7otREhJqLepkL"
+    }
+  ],
+  "emailList": {
+    "provider": "kit",
+    "kitFormId": "",
+    "pitch": "New songs, show dates and the occasional behind-the-scenes note. A few emails a year, never more than one a month."
+  }
 }

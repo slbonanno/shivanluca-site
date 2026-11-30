@@ -1,0 +1,45 @@
+---
+import site from '../data/site.json';
+const { heading = 'Join the email list', compact = false } = Astro.props;
+const E = site.emailList;
+const uid = 'em-' + Math.random().toString(36).slice(2, 8);
+const action = E.kitFormId ? `https://app.kit.com/forms/${E.kitFormId}/subscriptions` : null;
+---
+<div class:list={['signup-box', { compact }]} id={compact ? undefined : 'emaillist'}>
+  <h3>{heading}</h3>
+  {!compact && <p>{E.pitch}</p>}
+  <form class="signup-form" method="post" action={action ?? `mailto:${site.email}`} data-kit={action ? '1' : ''} enctype={action ? undefined : 'text/plain'}>
+    <label for={uid}>Email address</label>
+    <input id={uid} name="email_address" type="email" autocomplete="email" placeholder="you@example.com" required />
+    <input name="fields[source]" type="hidden" value="website" />
+    <button class="btn btn-lime" type="submit">Sign up</button>
+  </form>
+  <p class="signup-note" role="status" aria-live="polite">You can unsubscribe anytime.</p>
+</div>
+<style>
+  .signup-box { background: var(--fog); color: var(--night); padding: 1.25rem 1.4rem; }
+  .signup-box h3 { text-transform: none; font-size: 1.25rem; margin-bottom: .3rem; }
+  .signup-box p { font-size: .95rem; margin-bottom: .6rem; }
+  .signup-form { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .signup-form label { position: absolute; left: -999px; }
+  .signup-form input[type=email] { flex: 1 1 14rem; font: inherit; padding: .7rem .8rem; border: 1px solid var(--dusk); background: #fff; }
+  .signup-note { font-size: .8rem !important; color: var(--slate); margin: .5rem 0 0 !important; }
+  .compact { background: transparent; color: inherit; padding: 0; max-width: 34rem; }
+  .compact h3 { font: 500 .9rem var(--body); margin-bottom: .5rem; }
+  .compact .signup-note { color: inherit; opacity: .75; }
+</style>
+<script>
+  document.querySelectorAll('.signup-form[data-kit="1"]').forEach((f) => {
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const note = f.parentElement.querySelector('.signup-note');
+      const btn = f.querySelector('button'); btn.disabled = true;
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+        note.textContent = r.ok ? 'Almost done: check your inbox to confirm.' : 'That didn’t go through. Try again, or email shivanluca@gmail.com.';
+        if (r.ok) f.reset();
+      } catch { note.textContent = 'That didn’t go through. Try again, or email shivanluca@gmail.com.'; }
+      btn.disabled = false;
+    });
+  });
+</script>

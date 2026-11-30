@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
+import EmailSignup from '../components/EmailSignup.astro';
 import Icons from '../components/Icons.astro';
 const { title, description = site.tagline } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -50,6 +51,7 @@ const fullTitle = title ? `${title} | Shivan Luca` : 'Shivan Luca | Singer-songw
       <span>© {new Date().getFullYear()} Shivan Bonanno · Oakland, CA · <a href={`mailto:${site.email}`}>{site.email}</a></span>
       <Icons />
     </div>
+    <div class="container foot-signup"><EmailSignup heading="Get new music and show dates by email" compact /></div>
   </footer>
   <script>
     const head = document.querySelector('.site-head');
