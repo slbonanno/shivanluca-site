@@ -1,6 +1,8 @@
 {
   "name": "shivanluca-site",
   "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
