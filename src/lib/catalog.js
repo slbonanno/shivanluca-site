@@ -33,7 +33,7 @@ export async function loadCatalog() {
   const seen = new Set();
   songs = songs.filter((s) => { const k = (s.song + '|' + s.artist).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
   const originals = songs.filter((s) => /^shivan luca$/i.test(s.artist));
-  const covers = songs.filter((s) => !/^shivan luca$/i.test(s.artist)).sort((a, b) => a.artist.localeCompare(b.artist) || a.song.localeCompare(b.song));
+  const covers = songs.filter((s) => !/^shivan luca$/i.test(s.artist)).sort((a, b) => a.artist.replace(/^[^a-z0-9]+/i,'').localeCompare(b.artist.replace(/^[^a-z0-9]+/i,'')) || a.song.localeCompare(b.song));
   const n = songs.length;
   const label = n >= 50 ? `${Math.floor(n / 50) * 50}+` : `${n}`;
   return { covers, originals, total: n, label };

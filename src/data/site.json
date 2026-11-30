@@ -109,7 +109,7 @@
   "shows": [],
   "live": {
     "rate": "Starting at $500 for a 2-hour event",
-    "catalogSize": "550+",
+    "catalogSize": "600+",
     "songCatalogPdf": "https://www.shivanluca.com/_files/ugd/eb8177_a61f14d5132447b4ae225cadc7878b05.pdf",
     "weddingPdf": "https://www.shivanluca.com/_files/ugd/eb8177_76cd8a32010c4c71adf8ed6ec42b03a8.pdf"
   },
@@ -248,7 +248,7 @@
   "reviewLinks": [
     {
       "name": "GigSalad",
-      "url": "https://www.gigsalad.com/shivan_los_angeles/write_review"
+      "url": "https://www.gigsalad.com/shivanluca/review"
     },
     {
       "name": "Google",
@@ -257,18 +257,6 @@
     {
       "name": "Yelp",
       "url": "https://www.yelp.com/writeareview/biz/RuWbqvFoynhv0rSUkU_kvQ?review_origin=writeareview-search"
-    },
-    {
-      "name": "The Knot",
-      "url": "https://www.theknot.com/review-wedding-vendors/2026892"
-    },
-    {
-      "name": "WeddingWire",
-      "url": "https://www.weddingwire.com/shared/rate/new?vid=133d663adcc4137e"
-    },
-    {
-      "name": "Zola",
-      "url": "https://www.zola.com/inspire/public-recommendations/d4b45b09-9a3e-43cb-b210-f3c2c246404c"
     }
   ],
   "singles": [
