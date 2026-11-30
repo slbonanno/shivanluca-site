@@ -11,9 +11,15 @@
     "youtube": "https://www.youtube.com/@shivanluca",
     "spotify": "https://open.spotify.com/artist/4DOA7BiCorxmi4NAHSzy4x",
     "applemusic": "https://music.apple.com/us/artist/shivan-luca/1522114639",
-    "amazon": "https://music.amazon.com/artists/B08CBV9717/shivan-luca",
+    "amazon": "https://amazon.com/music/player/artists/B08CBV9717/shivan-luca",
     "github": "https://github.com/slbonanno",
-    "gigsalad": ""
+    "gigsalad": "https://www.gigsalad.com/shivanluca",
+    "yelp": "https://www.yelp.com/shivanluca",
+    "syncPlaylist": "https://open.spotify.com/playlist/5MlKZA9DYSOzwY9emOHnmJ",
+    "pressKit": "https://drive.google.com/drive/folders/1Xjo8pPjZkWlZwsOS_83hNmMraADQ9IGh",
+    "orcid": "https://orcid.org/0000-0003-1016-9427",
+    "bibliography": "https://www.ncbi.nlm.nih.gov/myncbi/shivan.bonanno.2/bibliography/public/",
+    "calendarEmbed": "https://calendar.google.com/calendar/embed?src=shivanluca%40gmail.com&ctz=America%2FLos_Angeles&mode=AGENDA&showTitle=0&showPrint=0&showCalendars=0&showTabs=0"
   },
   "album": {
     "title": "Softest Throes",
@@ -148,6 +154,29 @@
     "services": [
       "UAI76SHBTUg",
       "z9rMg_2pDcM"
+    ],
+    "live": [
+      {
+        "id": "V74W1CvUycg",
+        "title": "Teenage Dream, live loop"
+      },
+      {
+        "id": "jU85MW4sa-k",
+        "title": "Don't Go, live at Kulak's"
+      },
+      {
+        "id": "1Qzhs62odwc",
+        "title": "Live performance"
+      },
+      {
+        "id": "bBOvFFQX4W8",
+        "title": "Soothe the Soothesayers"
+      }
+    ],
+    "shorts": [
+      "1gA7U1Hmjtc",
+      "5iMgQZ5lTEE",
+      "hmY9eL4W-nE"
     ]
   },
   "gallery": [],
@@ -168,5 +197,31 @@
         "price": "$3,200"
       }
     ]
-  }
+  },
+  "reviewLinks": [
+    {
+      "name": "GigSalad",
+      "url": "https://www.gigsalad.com/shivan_los_angeles/write_review"
+    },
+    {
+      "name": "Google",
+      "url": "https://g.page/r/CWxcYaE8fqJ2EB0/review"
+    },
+    {
+      "name": "Yelp",
+      "url": "https://www.yelp.com/writeareview/biz/RuWbqvFoynhv0rSUkU_kvQ?review_origin=writeareview-search"
+    },
+    {
+      "name": "The Knot",
+      "url": "https://www.theknot.com/review-wedding-vendors/2026892"
+    },
+    {
+      "name": "WeddingWire",
+      "url": "https://www.weddingwire.com/shared/rate/new?vid=133d663adcc4137e"
+    },
+    {
+      "name": "Zola",
+      "url": "https://www.zola.com/inspire/public-recommendations/d4b45b09-9a3e-43cb-b210-f3c2c246404c"
+    }
+  ]
 }

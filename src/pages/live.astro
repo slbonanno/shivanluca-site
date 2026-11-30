@@ -29,19 +29,25 @@ const slots = site.gallery.length ? site.gallery : Array.from({ length: 8 }, () 
     <dialog class="lightbox"><img alt="" /><div class="lb-nav"><button data-dir="-1" aria-label="Previous photo">‹</button><button data-close aria-label="Close">Close</button><button data-dir="1" aria-label="Next photo">›</button></div></dialog>
   </section>
 
-  <section class="container band">
+  <section class="container band" id="calendar">
     <h2 class="center">Upcoming shows</h2>
     <div class="cal">
       {upcoming.length ? (
         <ul class="table-list">{upcoming.map((s) => (
           <li><div class="meta">{new Date(s.date + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}<span>{s.time}</span></div><div><strong>{s.venue}</strong>, {s.city}</div></li>
         ))}</ul>
-      ) : <p>New public dates are posted here as they're booked. Planning an event? <a href="/services#quote">Get a quote</a>.</p>}
+      ) : <iframe class="gcal" src={site.links.calendarEmbed} title="Shivan Luca performance calendar" loading="lazy"></iframe>}
+      <p class="cal-note">Planning an event? <a href="/services#quote">Get a quote</a>.</p>
     </div>
   </section>
 
-  <section class="container" style="padding-bottom:4rem">
+  <section class="container" style="padding-bottom:2rem">
     <div class="video-frame"><YouTube id={site.videos.promo} title="Shivan Luca, singer and guitarist for hire, San Francisco Bay Area" /></div>
+  </section>
+  <section class="container band" style="padding-top:1rem">
+    <h2 class="center">More live videos</h2>
+    <div class="vid-grid">{site.videos.live.map((v) => <figure><YouTube id={v.id} title={v.title} /><figcaption>{v.title}</figcaption></figure>)}</div>
+    <p class="center" style="margin-top:1.5rem"><a class="btn btn-pill" href={site.links.youtube}>More on YouTube</a></p>
   </section>
 </Base>
 <style>
@@ -59,6 +65,12 @@ const slots = site.gallery.length ? site.gallery : Array.from({ length: 8 }, () 
   .lb-nav button { background: #fff; color: var(--ink); border: 0; padding: 0.5rem 1rem; font: 500 1rem var(--body); cursor: pointer; }
   .center { text-align: center; color: var(--sky); }
   .cal { background: #fff; color: var(--ink); padding: 1.5rem 2rem; border-radius: 10px; box-shadow: 0 0 22px rgba(163,173,200,.55); }
+  .gcal { width: 100%; height: 26rem; border: 0; }
+  .cal-note { margin: 1rem 0 0; }
+  .vid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem; }
+  .vid-grid figure { margin: 0; }
+  .vid-grid figcaption { font-size: .9rem; margin-top: .4rem; color: var(--mist); }
+  .center { text-align: center; }
   .video-frame { background: var(--dusk); padding: 0.75rem; }
 </style>
 <script>

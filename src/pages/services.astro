@@ -55,7 +55,9 @@ const rows = [
 
   <section id="reviews" class="container band">
     <h2 class="center">Reviews</h2>
-    <p class="center-p">More reviews from past clients are on my GigSalad profile.</p>
+    <p class="center-p">5.0 from 23 reviews on <a href={site.links.gigsalad}>GigSalad</a>.</p>
+    <p class="center-p">Hired me before? I'd love a review:</p>
+    <ul class="review-links">{site.reviewLinks.map((r) => <li><a class="btn btn-line" href={r.url}>{r.name}</a></li>)}</ul>
   </section>
 
   <section id="quote" class="quote-band">
@@ -75,6 +77,7 @@ const rows = [
     </div>
   </section>
 
+  <span id="songcatalog"></span>
   <section id="catalog" class="container band">
     <h2 class="center">Song catalog</h2>
     <p class="center-p">{L.catalogSize} songs, updated as I learn new ones.</p>
@@ -112,4 +115,5 @@ const rows = [
   .quote-form .wide { grid-column: 1 / -1; }
   .quote-form input, .quote-form textarea { font: inherit; padding: .65rem .75rem; border: 0; background: rgba(255,255,255,.92); color: var(--ink); }
   @media (max-width: 46rem) { .quote-grid, .quote-form { grid-template-columns: 1fr; } }
+  .review-links { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
 </style>

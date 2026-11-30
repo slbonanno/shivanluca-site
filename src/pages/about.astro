@@ -52,7 +52,7 @@ import site from '../data/site.json';
         <h2>Contact</h2>
         <hr class="rule" />
         <p><strong>Direct inquiries</strong><br /><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a></p>
-        <div class="signup">
+        <div class="signup" id="emaillist">
           <h3>Join my email list</h3>
           <p class="small">New songs and shows, a few emails a year.</p>
           <form class="signup-form" action="#" onsubmit="return false">
