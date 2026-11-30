@@ -19,5 +19,8 @@ import site from '../data/site.json';
   .join { display: grid; grid-template-columns: minmax(0, 20rem) 1fr; gap: 2.5rem; align-items: center; }
   .join img { width: 100%; height: auto; }
   .join .more { margin: 1.5rem 0 .4rem; }
+  .join :global(.icons) { gap: 1.1rem; }
+  .join :global(.icons a) { color: var(--mist); width: 30px; height: 30px; }
+  .join :global(.icons a:hover) { color: var(--blush); }
   @media (max-width: 44rem) { .join { grid-template-columns: 1fr; } .join img { max-width: 14rem; } }
 </style>
