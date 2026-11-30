@@ -1,0 +1,22 @@
+---
+import Base from './Base.astro';
+const { frontmatter } = Astro.props;
+const date = new Date(frontmatter.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+<Base title={frontmatter.title} description={frontmatter.summary}>
+  <article class="container band">
+    <div class="panel white post">
+      <p class="meta"><a href="/rxiv">RXIV</a> · {date}</p>
+      <h1>{frontmatter.title}</h1>
+      <hr class="rule" />
+      <slot />
+    </div>
+  </article>
+</Base>
+<style>
+  .post { max-width: 46rem; margin-inline: auto; }
+  .post h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+  .meta { font-size: .85rem; color: var(--slate); margin: 0 0 .5rem; }
+  .post :global(h2) { font-size: 1.1rem; margin: 2rem 0 .4rem; text-transform: none; letter-spacing: 0; }
+  .post :global(p) { max-width: none; }
+</style>

@@ -1,0 +1,60 @@
+---
+import site from '../data/site.json';
+const items = site.testimonials;
+const uid = 'rv' + Math.random().toString(36).slice(2, 8);
+---
+<div class="rv" id={uid} aria-roledescription="carousel" aria-label="Client reviews">
+  <div class="rv-track">
+    {items.map((t, i) => (
+      <figure class="rv-slide" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}`} hidden={i !== 0}>
+        <blockquote>“{t.quote}”</blockquote>
+        <figcaption>{t.name}<span>{t.event}</span></figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="rv-ctrl">
+    <button type="button" class="rv-prev" aria-label="Previous review">‹</button>
+    <div class="rv-dots">{items.map((_, i) => <button type="button" aria-label={`Show review ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}</div>
+    <button type="button" class="rv-next" aria-label="Next review">›</button>
+  </div>
+  <p class="rv-src">From verified reviews on <a href={site.links.gigsalad}>GigSalad</a></p>
+</div>
+<script define:vars={{ uid }}>
+  const root = document.getElementById(uid);
+  const slides = [...root.querySelectorAll('.rv-slide')];
+  const dots = [...root.querySelectorAll('.rv-dots button')];
+  let i = 0, timer;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const show = (n) => {
+    slides[i].hidden = true; dots[i].removeAttribute('aria-current');
+    i = (n + slides.length) % slides.length;
+    slides[i].hidden = false; dots[i].setAttribute('aria-current', 'true');
+  };
+  const start = () => { if (!still) { clearInterval(timer); timer = setInterval(() => show(i + 1), 8000); } };
+  const stop = () => clearInterval(timer);
+  root.querySelector('.rv-prev').onclick = () => { show(i - 1); start(); };
+  root.querySelector('.rv-next').onclick = () => { show(i + 1); start(); };
+  dots.forEach((d, n) => (d.onclick = () => { show(n); start(); }));
+  root.addEventListener('mouseenter', stop); root.addEventListener('mouseleave', start);
+  root.addEventListener('focusin', stop); root.addEventListener('focusout', start);
+  start();
+</script>
+<style>
+  .rv { max-width: 46rem; margin: 1.5rem auto 0; text-align: center; }
+  .rv-track { min-height: 11rem; display: grid; align-items: center; }
+  .rv-slide { margin: 0; animation: rvIn .5s ease; }
+  @media (prefers-reduced-motion: reduce) { .rv-slide { animation: none; } }
+  @keyframes rvIn { from { opacity: 0; } to { opacity: 1; } }
+  .rv blockquote { margin: 0; font: 400 clamp(1.15rem, 2.4vw, 1.6rem)/1.45 var(--head); }
+  .rv figcaption { margin-top: 1rem; font: 500 .9rem var(--head); letter-spacing: .15em; text-transform: uppercase; }
+  .rv figcaption span { display: block; font-weight: 400; letter-spacing: .05em; text-transform: none; opacity: .8; margin-top: .2rem; }
+  .rv-ctrl { display: flex; justify-content: center; align-items: center; gap: .75rem; margin-top: 1.25rem; }
+  .rv-ctrl button { background: none; border: 0; color: inherit; cursor: pointer; }
+  .rv-prev, .rv-next { font-size: 1.8rem; line-height: 1; padding: .2rem .6rem; }
+  .rv-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+  .rv-dots button { width: .6rem; height: .6rem; border-radius: 50%; border: 1px solid currentColor !important; padding: 0; opacity: .5; }
+  .rv-dots button[aria-current] { background: currentColor; opacity: 1; }
+  .rv-ctrl button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .rv-src { font-size: .8rem; opacity: .8; margin: .75rem auto 0; }
+  .rv-src a { color: inherit; }
+</style>

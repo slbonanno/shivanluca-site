@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icons from '../components/Icons.astro';
 import Photo from '../components/Photo.astro';
+import Reviews from '../components/Reviews.astro';
 import site from '../data/site.json';
 const a = site.album;
 const released = new Date() >= new Date(a.releaseDate + 'T00:00:00-08:00');
@@ -41,9 +42,7 @@ const albumLink = released && a.listen ? a.listen : a.presave;
   <section class="reviews band">
     <div class="container">
       <a class="btn btn-review" href="/services#reviews">Leave a review</a>
-      {site.testimonials.map((t) => (
-        <figure><blockquote>“{t.quote}”</blockquote><figcaption>{t.name}</figcaption></figure>
-      ))}
+      <Reviews />
     </div>
   </section>
 </Base>
