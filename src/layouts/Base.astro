@@ -1,16 +1,12 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
-const { title, description = site.tagline, dark = false } = Astro.props;
+import Icons from '../components/Icons.astro';
+const { title, description = site.tagline } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const nav = [
-  ['/music', 'Music'],
-  ['/live', 'Live and booking'],
-  ['/science', 'Science'],
-  ['/epk', 'Press kit'],
-  ['/rxiv', 'RXIV'],
-];
-const fullTitle = title ? `${title} | Shivan Luca` : 'Shivan Luca: singer-songwriter and neuroscientist, Bay Area';
+const is = (h) => (path === h ? 'page' : undefined);
+const inMusic = ['/music', '/live', '/services'].some((p) => path.startsWith(p));
+const fullTitle = title ? `${title} | Shivan Luca` : 'Shivan Luca | Singer-songwriter and live looper, Bay Area';
 ---
 <!doctype html>
 <html lang="en">
@@ -27,28 +23,41 @@ const fullTitle = title ? `${title} | Shivan Luca` : 'Shivan Luca: singer-songwr
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class={dark ? 'on-night' : ''}>
-    <header class="wrap site-head">
-      <a class="mark" href="/">Shivan Luca</a>
-      <nav aria-label="Main">
-        <ul>
-          {nav.map(([href, label]) => <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>)}
-        </ul>
+  <header class="site-head" id="top">
+    <div class="container">
+      <a class="wordmark" href="/">Shivan Luca</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="/" aria-current={is('/')}>Home</a>
+        <a href="/about" aria-current={is('/about')}>About</a>
+        <a href="/epk" aria-current={is('/epk')}>EPK</a>
+        <details class={inMusic ? 'current' : ''}>
+          <summary>Music</summary>
+          <div class="sub">
+            <a href="/music" aria-current={is('/music')}>Albums</a>
+            <a href="/live" aria-current={is('/live')}>Live</a>
+            <a href="/services" aria-current={is('/services')}>Services</a>
+          </div>
+        </details>
+        <a href="/science" aria-current={is('/science')}>Science</a>
+        <a href="/rxiv" aria-current={is('/rxiv')}>RXIV</a>
       </nav>
-    </header>
-    <slot name="hero" />
-  </div>
+    </div>
+  </header>
   <main id="main"><slot /></main>
-  <footer class="on-night">
-    <div class="wrap site-foot">
-      <ul>
-        <li><a href={site.links.spotify}>Spotify</a></li>
-        <li><a href={site.links.youtube}>YouTube</a></li>
-        <li><a href={site.links.github}>GitHub</a></li>
-        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-      </ul>
-      <p class="small">© {new Date().getFullYear()} Shivan Bonanno. Oakland, California.</p>
+  <footer class="site-foot on-dark">
+    <div class="container">
+      <span>© {new Date().getFullYear()} Shivan Bonanno · Oakland, CA · <a href={`mailto:${site.email}`}>{site.email}</a></span>
+      <Icons />
     </div>
   </footer>
+  <script>
+    const head = document.querySelector('.site-head');
+    const btn = head?.querySelector('.menu-toggle');
+    btn?.addEventListener('click', () => {
+      const open = head.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  </script>
 </body>
 </html>

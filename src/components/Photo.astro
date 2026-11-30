@@ -1,0 +1,6 @@
+---
+import fs from 'node:fs';
+const { src, alt = '', label = 'Photo coming', class: cls = '', ar = '1' } = Astro.props;
+const exists = src && fs.existsSync('public' + src);
+---
+{exists ? <img src={src} alt={alt} class={cls} style={`aspect-ratio:${ar};object-fit:cover;width:100%`} loading="lazy" /> : <div class={`ph ${cls}`} style={`--ar:${ar}`} role="img" aria-label={alt}>{label}</div>}

@@ -1,24 +1,78 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
 import site from '../../data/site.json';
 const a = site.album;
+const released = new Date() >= new Date(a.releaseDate + 'T00:00:00-08:00');
 ---
-<Base title="Music" description="Albums and songs by Shivan Luca, including Softest Throes (December 18, 2026).">
-  <section class="wrap section">
-    <h1>Music</h1>
-    <p class="lede">I write, record, produce and mix my songs at home in Oakland.</p>
+<Base title="Music" description="Albums by Shivan Luca: Softest Throes (Dec 18, 2026), Colors and Windows, The Valley of Kings, The Isle of Apples and The Eleventh Quarry.">
+  <Photo src="/images/music-hero.jpg" alt="Shivan Luca sitting with an acoustic guitar" ar="16/7" label="Hero photo coming" />
+  <p class="tagline">Independent singer-songwriter <span aria-hidden="true">●</span> producer <span aria-hidden="true">●</span> performer</p>
+
+  <section id="softest-throes" class="album" style={`--t1:${a.tint[0]};--t2:${a.tint[1]};--ink:#fff`}>
+    <div class="container album-grid">
+      <div class="cover-card">
+        <Photo src={a.cover} alt="Softest Throes album cover" label="Album cover coming" />
+      </div>
+      <div class="album-text">
+        <p class="kicker">{released ? 'Out now' : 'New album · December 18, 2026'}</p>
+        <h1>{a.title}</h1>
+        <hr class="rule" />
+        <p>{a.blurb}</p>
+        <ol class="tracks">{a.tracks.map((t) => <li>{t}</li>)}</ol>
+        <a class="btn btn-line" href={released && a.listen ? a.listen : a.presave}>{released ? 'Listen now' : 'Pre-save'}</a>
+      </div>
+    </div>
   </section>
-  <section class="wrap">
-    <h2><a href="/music/softest-throes">{a.title}</a></h2>
-    <p>{a.blurb}</p>
-  </section>
-  <section class="wrap section">
-    <h2>Earlier releases</h2>
-    <ul class="list-plain">
-      {site.pastReleases.map((r) => (
-        <li class="entry"><h3><a href={r.url}>{r.title}</a></h3><p>{r.kind}. {r.note}</p></li>
-      ))}
-    </ul>
-    <p class="small" style="margin-top:1.5rem">Everything is on <a href={site.links.spotify}>Spotify</a> and other streaming services.</p>
+
+  {site.pastReleases.map((r, i) => (
+    <section class="album" style={`--t1:${r.tint[0]};--t2:${r.tint[1]};--ink:${r.ink}`}>
+      <div class={`container album-grid ${i % 2 === 0 ? 'flip' : ''}`}>
+        <div class="cover-card">
+          {r.spotifyId
+            ? <iframe class="player" src={`https://open.spotify.com/embed/album/${r.spotifyId}`} title={`${r.title} on Spotify`} loading="lazy" allow="encrypted-media"></iframe>
+            : <Photo src={r.cover} alt={`${r.title} cover`} label="Cover coming" />}
+        </div>
+        <div class="album-text">
+          <p class="kicker">{r.kind === 'EP' ? 'From the vault' : 'Out now'}</p>
+          <h2>{r.title}</h2>
+          <hr class="rule" />
+          <p>{r.note}</p>
+          <a class="btn btn-line" href={r.spotifyId ? `https://open.spotify.com/album/${r.spotifyId}` : site.links.spotify}>Listen on Spotify</a>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="container band">
+    <div class="live-card">
+      <div>
+        <h2>Live music</h2>
+        <p class="sub">Performances and services</p>
+        <p>I perform solo with guitar, voice and loop pedal at restaurants, bars, storefronts, private and corporate events, with {site.live.catalogSize} original and cover songs from the '60s to today.</p>
+        <a class="btn btn-line" href="/services">Book me for an event</a>
+      </div>
+      <Photo src="/images/live-stage.jpg" alt="Stage with drum kit under purple lights" ar="3/4" label="Photo coming" />
+    </div>
   </section>
 </Base>
+<style>
+  .tagline { margin: 0; max-width: none; text-align: center; padding: 1.1rem var(--gutter); font: 400 clamp(1rem, 2.6vw, 1.75rem) var(--head); text-transform: uppercase; color: #fff; }
+  .tagline span { color: #8a5a3c; font-size: 0.8em; padding-inline: 0.3em; }
+  .album { background: linear-gradient(135deg, var(--t1), var(--t2)); color: var(--ink); padding-block: clamp(2.5rem, 7vw, 4.5rem); }
+  .album-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; }
+  .album-grid.flip .cover-card { order: 2; }
+  .cover-card { background: color-mix(in srgb, var(--t1) 70%, #000 8%); padding: 1rem; }
+  .player { width: 100%; height: 480px; border: 0; border-radius: 12px; display: block; }
+  .kicker { font: 400 1.05rem var(--head); text-transform: uppercase; margin: 0 0 0.2rem; }
+  .album-text h1, .album-text h2 { font-size: clamp(2rem, 4.5vw, 2.9rem); }
+  .album .rule { background: var(--ink); height: 5px; }
+  .tracks { columns: 2 12rem; padding-left: 1.4em; margin: 0 0 1.5rem; }
+  @media (max-width: 46rem) { .album-grid { grid-template-columns: 1fr; } .album-grid.flip .cover-card { order: 0; } }
+  .live-card { display: grid; grid-template-columns: 1.5fr 1fr; background: var(--navy-2); border: 1px solid rgba(109,255,223,.25); }
+  .live-card > div { padding: clamp(1.5rem, 5vw, 3rem); }
+  .live-card h2 { color: var(--mint); margin-bottom: 0.1em; }
+  .live-card .sub { font: 400 1.25rem var(--head); text-transform: uppercase; color: var(--mint); }
+  .live-card .btn { color: var(--mint); }
+  @media (max-width: 46rem) { .live-card { grid-template-columns: 1fr; } }
+</style>

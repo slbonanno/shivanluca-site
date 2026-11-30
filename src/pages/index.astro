@@ -1,42 +1,71 @@
 ---
 import Base from '../layouts/Base.astro';
-import String from '../components/String.astro';
+import Icons from '../components/Icons.astro';
+import Photo from '../components/Photo.astro';
 import site from '../data/site.json';
 const a = site.album;
 const released = new Date() >= new Date(a.releaseDate + 'T00:00:00-08:00');
 const albumLink = released && a.listen ? a.listen : a.presave;
-const nextShow = site.shows.find((s) => new Date(s.date) >= new Date());
 ---
-<Base dark>
-  <section slot="hero" class="wrap hero">
-    <p class="when">{released ? 'Out now' : 'New album, December 18, 2026'}</p>
-    <h1>Softest Throes</h1>
-    <String />
-    <p class="lede-dark">{a.blurb}</p>
-    <div class="actions">
-      <a class="button primary" href={albumLink}>{released ? 'Listen to Softest Throes' : 'Pre-save Softest Throes'}</a>
-      <a class="button" href="/music/softest-throes">See the tracklist</a>
+<Base>
+  <section class="container band">
+    <div class="panel sky hero">
+      <div class="hero-text">
+        <hr class="rule" />
+        <div class="album-box">
+          <h1>{released ? 'Out now' : 'New album'}</h1>
+          <p class="album-name">Softest Throes · Dec 18, 2026</p>
+        </div>
+        <Icons />
+        <p class="hero-copy">{released ? 'Nine new songs, out now wherever you listen to music.' : 'Nine new songs arrive December 18. Pre-save it now, and catch up on past releases wherever you listen to music.'}</p>
+        <a class="btn btn-lime" href={albumLink}>{released ? 'Listen now' : 'Pre-save'}</a>
+        <hr class="rule bottom" />
+      </div>
+      <Photo src={a.cover} alt="Softest Throes album cover" label="Album cover coming" />
     </div>
   </section>
 
-  <section class="wrap section split">
-    <div>
-      <h2>Live music for your event</h2>
-      <p>Voice, acoustic guitar and live looping, with {site.live.catalogSize} songs to choose from plus originals. I play corporate events, hotels, wineries, weddings, farmers markets and private parties around the Bay Area.</p>
-      {nextShow && <p>Next show: {nextShow.venue}, {nextShow.city}, {new Date(nextShow.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}.</p>}
-      <div class="actions"><a class="button primary-dark" href="/live#book">Book a performance</a></div>
-    </div>
-    <div>
-      <h2>Also a neuroscientist</h2>
-      <p>By day I work in biotech: a UCLA neuroscience PhD, then antibody discovery and sequencing analysis. My code and data projects are open on GitHub.</p>
-      <div class="actions"><a class="button" href="/science">See the science</a></div>
+  <section class="container cards">
+    <a class="card" href="/music">
+      <Photo src="/images/songs-icon.jpg" alt="" class="round" label="Image coming" />
+      <h2><span>Songs</span></h2>
+      <p>I love writing songs, then recording and producing them. Find my music on your favorite streaming platform.</p>
+    </a>
+    <a class="card" href="/live">
+      <Photo src="/images/live-icon.jpg" alt="Shivan performing live with guitar" class="round" label="Image coming" />
+      <h2><span>Live music</span></h2>
+      <p>My own songs plus {site.live.catalogSize} covers, live with guitar and loop pedal at public and private events across the Bay Area.</p>
+    </a>
+  </section>
+
+  <section class="reviews band">
+    <div class="container">
+      <a class="btn btn-review" href="/services#reviews">Leave a review</a>
+      {site.testimonials.map((t) => (
+        <figure><blockquote>“{t.quote}”</blockquote><figcaption>{t.name}</figcaption></figure>
+      ))}
     </div>
   </section>
 </Base>
 <style>
-  .hero { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 8vw, 6rem); }
-  .hero h1 { font-size: clamp(3.5rem, 13vw, 10rem); margin: 0; font-variation-settings: 'wdth' 75; line-height: 0.9; color: var(--sky); }
-  .when { color: var(--moon); font-weight: 600; margin-bottom: 0.75rem; }
-  .lede-dark { font-size: 1.2rem; color: var(--lilac); max-width: 50ch; }
-  .primary-dark { background: var(--night); border-color: var(--night); color: var(--sky); }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 2.5rem); align-items: center; }
+  .album-box { background: var(--olive); color: #fff; text-align: center; padding: 1.1rem 1rem 0.9rem; }
+  .album-box h1 { margin: 0; }
+  .album-name { margin: 0.25rem auto 0; font: 400 1.05rem var(--head); letter-spacing: 0.04em; }
+  .hero-copy { font-size: 1.3rem; line-height: 1.4; }
+  .rule.bottom { margin: 1.5rem 0 0; }
+  @media (max-width: 46rem) { .hero { grid-template-columns: 1fr; } }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 18rem)); justify-content: center; gap: 1.5rem; padding-bottom: clamp(2.5rem, 7vw, 4.5rem); }
+  .card { background: var(--sky); color: var(--ink); text-decoration: none; text-align: center; padding: 1.5rem 1.5rem 1.25rem; }
+  .card :global(.round) { width: 62%; margin: 0 auto 1rem; }
+  .card h2 { font-size: 1.35rem; text-transform: none; }
+  .card h2 span { background: var(--peach); padding: 0 0.3rem; text-decoration: underline; text-underline-offset: 0.2em; }
+  .card:nth-child(2) h2 span { background: none; }
+  .card p { font-size: 0.95rem; margin-inline: auto; }
+  @media (max-width: 36rem) { .cards { grid-template-columns: 1fr; } }
+  .reviews { background: linear-gradient(rgba(253,235,241,.82), rgba(254,201,148,.72)), linear-gradient(135deg, #b98f73, #e9c7b0); color: var(--ink); text-align: center; }
+  .btn-review { background: #2b2e8c; color: #fff; border-radius: 999px; font: 400 1.25rem var(--head); padding: 0.6rem 1.6rem; letter-spacing: 0.04em; }
+  .reviews figure { margin: 1.5rem auto 0; max-width: 46rem; }
+  .reviews blockquote { margin: 0; font: 400 clamp(1.25rem, 2.6vw, 1.75rem)/1.45 var(--head); }
+  .reviews figcaption { margin-top: 1rem; font: 500 0.9rem var(--head); letter-spacing: 0.15em; }
 </style>

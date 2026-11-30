@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import YouTube from '../components/YouTube.astro';
+import site from '../data/site.json';
+const L = site.live;
+const rows = [
+  { h: 'Parties and events', img: '/images/services-parties.jpg', alt: 'Shivan singing with guitar at a party', body: `${L.rate}, within about 150 miles of Oakland, with lower rates for longer bookings. I play a mix of covers and originals across top 40, adult contemporary, rock, country, R&B and classics. Browse the catalog below and send requests. With enough notice, I'm happy to learn a special song or two.`, cta: ['Song catalog', '#catalog'] },
+  { h: 'Weddings', img: '/images/services-weddings.jpg', alt: 'Shivan playing guitar at a wedding ceremony', body: 'Special songs for the processional and key moments of the ceremony, plus live and recorded music through cocktail hour and the reception. I love working with couples to bring the music they envision to life.', cta: ['Wedding packages', '#weddings'] },
+  { h: 'Custom songs', img: '/images/services-custom.jpg', alt: 'Painting of a bird of paradise', body: "I love writing songs. If you have an idea you'd like to bring to life, or want a song written for someone special, get in touch.", cta: ['Ask about a song', `mailto:${site.email}?subject=Custom%20song`] },
+];
+---
+<Base title="Services" description="Hire Shivan Luca for parties, corporate events, weddings and custom songs in the Bay Area. Rates, reviews, song catalog and quotes.">
+  <section class="container head">
+    <h1>Services</h1>
+    <p>Live performance, song requests and custom songwriting</p>
+  </section>
+
+  <section class="quotes band">
+    <div class="container">
+      {site.testimonials.map((t) => <figure><blockquote>“{t.quote}”</blockquote><figcaption>{t.name}</figcaption></figure>)}
+    </div>
+  </section>
+
+  <section class="container band vids">
+    {site.videos.services.map((id) => <YouTube id={id} title="Shivan Luca live performance video" />)}
+  </section>
+
+  <section class="zigzag">
+    {rows.map((r, i) => (
+      <div class={`zz ${i % 2 ? 'rev' : ''}`}>
+        <Photo src={r.img} alt={r.alt} ar="4/3" label="Photo coming" />
+        <div class="zz-text">
+          <h2>{r.h}</h2>
+          <p>{r.body}</p>
+          <a class="btn btn-pill" href={r.cta[1]}>{r.cta[0]}</a>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section id="weddings" class="container band">
+    <h2 class="center">Wedding packages</h2>
+    <div class="packages">
+      {site.wedding.packages.map((p) => (
+        <div class={`pkg ${p.popular ? 'pop' : ''}`}>
+          {p.popular && <p class="flag">Most popular</p>}
+          <h3>{p.name}</h3>
+          <p class="price">{p.price}</p>
+        </div>
+      ))}
+    </div>
+    <p class="center-p"><a href={L.weddingPdf}>Full package details (PDF)</a></p>
+  </section>
+
+  <section id="reviews" class="container band">
+    <h2 class="center">Reviews</h2>
+    <p class="center-p">More reviews from past clients are on my GigSalad profile.</p>
+  </section>
+
+  <section id="quote" class="quote-band">
+    <div class="container quote-grid">
+      <div>
+        <h2>Get a quote</h2>
+        <p>Bay Area, CA<br /><a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <form class="quote-form" action={`mailto:${site.email}`} method="post" enctype="text/plain">
+        <label>First name<input name="first" required /></label>
+        <label>Last name<input name="last" /></label>
+        <label class="wide">Email<input type="email" name="email" required /></label>
+        <label class="wide">Event date and location<input name="when-where" /></label>
+        <label class="wide">Tell me a little about what you're looking for<textarea name="message" rows="4"></textarea></label>
+        <button class="btn btn-pill wide" type="submit">Send request</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="catalog" class="container band">
+    <h2 class="center">Song catalog</h2>
+    <p class="center-p">{L.catalogSize} songs, updated as I learn new ones. <a href={L.songCatalogPdf}>Download the PDF</a>.</p>
+  </section>
+</Base>
+<style>
+  .head { padding-block: 2rem 1.5rem; }
+  .head h1 { margin: 0; }
+  .head p { margin: 0; padding-left: 3.4rem; color: var(--sky); }
+  .quotes { background: linear-gradient(120deg, #9c3f5b, #4a3f9a 55%, #2a5bc0); text-align: center; }
+  .quotes figure { margin: 0 auto; max-width: 46rem; }
+  .quotes blockquote { margin: 0; font: 300 clamp(1.25rem, 2.6vw, 1.75rem)/1.5 var(--body); }
+  .quotes figcaption { margin-top: 1rem; letter-spacing: .15em; font-size: .9rem; }
+  .vids { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 46rem) { .vids { grid-template-columns: 1fr; } }
+  .zz { display: grid; grid-template-columns: 1fr 1fr; }
+  .zz.rev > :first-child { order: 2; }
+  .zz-text { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: clamp(2rem, 6vw, 4rem); }
+  .zz-text p { font-size: 0.95rem; }
+  @media (max-width: 46rem) { .zz { grid-template-columns: 1fr; } .zz.rev > :first-child { order: 0; } }
+  .center { text-align: center; letter-spacing: .12em; }
+  .center-p { text-align: center; margin-inline: auto; }
+  .packages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+  .pkg { background: #fff; color: var(--ink); padding: 1.5rem; border-top: 6px solid var(--peach); }
+  .pkg.pop { border-top-color: var(--brown); }
+  .pkg h3 { font-size: 1.05rem; }
+  .flag { font-size: .8rem; color: var(--brown); margin: 0 0 .25rem; }
+  .price { font: 400 2.2rem var(--head); color: var(--brown); margin: 0; }
+  @media (max-width: 46rem) { .packages { grid-template-columns: 1fr; } }
+  .quote-band { background: linear-gradient(120deg, #2a2a6e, #6a3f8a 60%, #b4507a); padding-block: clamp(2.5rem, 7vw, 4.5rem); }
+  .quote-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; }
+  .quote-form { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; }
+  .quote-form label { display: grid; gap: .3rem; font-size: .85rem; }
+  .quote-form .wide { grid-column: 1 / -1; }
+  .quote-form input, .quote-form textarea { font: inherit; padding: .65rem .75rem; border: 0; background: rgba(255,255,255,.92); color: var(--ink); }
+  @media (max-width: 46rem) { .quote-grid, .quote-form { grid-template-columns: 1fr; } }
+</style>

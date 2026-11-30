@@ -1,0 +1,10 @@
+---
+import * as si from 'simple-icons';
+import site from '../data/site.json';
+const { set = ['facebook','instagram','x','soundcloud','youtube','spotify','applemusic'] } = Astro.props;
+const map = { facebook: si.siFacebook, instagram: si.siInstagram, x: si.siX, soundcloud: si.siSoundcloud, youtube: si.siYoutube, spotify: si.siSpotify, applemusic: si.siApplemusic, github: si.siGithub };
+const items = set.filter((k) => site.links[k] && map[k]);
+---
+<ul class="icons">
+  {items.map((k) => <li><a href={site.links[k]} aria-label={map[k].title} title={map[k].title}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={map[k].path} /></svg></a></li>)}
+</ul>

@@ -4,9 +4,16 @@
   "email": "shivanluca@gmail.com",
   "phone": "213-262-4391",
   "links": {
-    "spotify": "https://open.spotify.com/artist/4DOA7BiCorxmi4NAHSzy4x",
+    "facebook": "https://www.facebook.com/shivanluca",
+    "instagram": "https://www.instagram.com/shivanluca",
+    "x": "https://www.twitter.com/shivanluca",
+    "soundcloud": "https://soundcloud.com/shivanluca",
     "youtube": "https://www.youtube.com/@shivanluca",
-    "github": "https://github.com/slbonanno"
+    "spotify": "https://open.spotify.com/artist/4DOA7BiCorxmi4NAHSzy4x",
+    "applemusic": "https://music.apple.com/us/artist/shivan-luca/1522114639",
+    "amazon": "https://music.amazon.com/artists/B08CBV9717/shivan-luca",
+    "github": "https://github.com/slbonanno",
+    "gigsalad": ""
   },
   "album": {
     "title": "Softest Throes",
@@ -14,13 +21,72 @@
     "presave": "https://distrokid.com/hyperfollow/shivanluca/softest-throes?ref=release",
     "listen": "",
     "blurb": "Nine whimsical, poetic pop songs about love, moons and lilac balconies. Out everywhere Friday, December 18, 2026.",
-    "tracks": ["Waves", "Chase the Moon", "Softest Throes", "All Alright", "Fire Grows", "Blue Moon", "Lilacs on Your Balcony", "Lavish Sky", "In All My Dreams"]
+    "tracks": [
+      "Waves",
+      "Chase the Moon",
+      "Softest Throes",
+      "All Alright",
+      "Fire Grows",
+      "Blue Moon",
+      "Lilacs on Your Balcony",
+      "Lavish Sky",
+      "In All My Dreams"
+    ],
+    "cover": "/images/softest-throes-cover.jpg",
+    "tint": [
+      "#2a2350",
+      "#c9b6e4"
+    ]
   },
   "pastReleases": [
-    { "title": "Colors and Windows", "kind": "Album", "note": "Fourth home-studio album: nine linked songs written through a stretch of upheaval.", "url": "https://open.spotify.com/album/3qROP6vCLZRnkFOxTaXX6N" },
-    { "title": "The Valley of Kings", "kind": "Album", "note": "Life, love, conflict and resilience, and the start of a new phase.", "url": "https://open.spotify.com/album/5MSdaBCj8qkNiAUYqhCdgZ" },
-    { "title": "The Isle of Apples", "kind": "Album", "note": "Indie pop about heartbreak and self-acceptance, named for Avalon.", "url": "https://open.spotify.com/artist/4DOA7BiCorxmi4NAHSzy4x" },
-    { "title": "The Eleventh Quarry", "kind": "EP", "note": "From the vault: soul ballads to indie pop.", "url": "https://open.spotify.com/artist/4DOA7BiCorxmi4NAHSzy4x" }
+    {
+      "title": "Colors and Windows",
+      "kind": "Album",
+      "spotifyId": "3qROP6vCLZRnkFOxTaXX6N",
+      "cover": "/images/colors-and-windows.jpg",
+      "tint": [
+        "#f7a8b8",
+        "#fbe3a8"
+      ],
+      "ink": "#3b1d1d",
+      "note": "My fourth home-studio album, a nod to a \"nine track state of mind\" (thanks, Charlie Puth). The nine songs stand alone and also link up into one story, written through upheaval and an uncertain, exciting future."
+    },
+    {
+      "title": "The Valley of Kings",
+      "kind": "Album",
+      "spotifyId": "5MSdaBCj8qkNiAUYqhCdgZ",
+      "cover": "/images/valley-of-kings.jpg",
+      "tint": [
+        "#fde3c0",
+        "#f6c98f"
+      ],
+      "ink": "#3a2410",
+      "note": "The mysteries of life and love, conflict and resolution, tenderness and resilience. It marks a page turn in a musical story arc and serves as a prelude to two more albums."
+    },
+    {
+      "title": "The Isle of Apples",
+      "kind": "Album",
+      "spotifyId": "",
+      "cover": "/images/isle-of-apples.jpg",
+      "tint": [
+        "#8a2f3c",
+        "#c96b6b"
+      ],
+      "ink": "#e9fff9",
+      "note": "Indie and alternative pop weaving a winding road through dreams, heartache, heartbreak and redemption. The title nods to Avalon, the mythical island of King Arthur."
+    },
+    {
+      "title": "The Eleventh Quarry",
+      "kind": "EP",
+      "spotifyId": "",
+      "cover": "/images/eleventh-quarry.jpg",
+      "tint": [
+        "#0b1430",
+        "#123a4a"
+      ],
+      "ink": "#6dffdf",
+      "note": "From the vault: a chase for something elusive, from soulful ballads to indie pop. Each track stands alone and is part of a greater picture."
+    }
   ],
   "shows": [],
   "live": {
@@ -30,14 +96,77 @@
     "weddingPdf": "https://www.shivanluca.com/_files/ugd/eb8177_76cd8a32010c4c71adf8ed6ec42b03a8.pdf"
   },
   "interviews": [
-    { "outlet": "Canvas Rebel", "date": "2025-05-29", "topic": "Creative process and being an independent artist", "url": "https://canvasrebel.com/meet-shivan/" },
-    { "outlet": "Indie fferential", "date": "2022-09-18", "topic": "Independent releases and The Isle of Apples", "url": "https://www.shivanluca.com/_files/ugd/eb8177_272833ecb5834d73b0a7ebf01c8cd9ff.pdf" },
-    { "outlet": "qWaqq", "date": "2017-10-06", "topic": "Pursuing music and science together", "url": "https://www.youtube.com/watch?v=Z_zplyp8-tE" }
+    {
+      "outlet": "Canvas Rebel",
+      "date": "2025-05-29",
+      "topic": "Creative process and being an independent artist",
+      "url": "https://canvasrebel.com/meet-shivan/"
+    },
+    {
+      "outlet": "Indie fferential",
+      "date": "2022-09-18",
+      "topic": "Independent releases and The Isle of Apples",
+      "url": "https://www.shivanluca.com/_files/ugd/eb8177_272833ecb5834d73b0a7ebf01c8cd9ff.pdf"
+    },
+    {
+      "outlet": "qWaqq",
+      "date": "2017-10-06",
+      "topic": "Pursuing music and science together",
+      "url": "https://www.youtube.com/watch?v=Z_zplyp8-tE"
+    }
   ],
   "science": [
-    { "title": "Phage panning NGS on whole cells", "repo": "glp-1r-phage-ngs", "summary": "Round-by-round enrichment analysis of multi-round whole-cell phage panning against GLP-1R on CHO cells." },
-    { "title": "FBC-seq reanalysis", "repo": "myeloma-mabs-fbc-seq", "summary": "Reanalysis of published whole-cell phage panning sequencing for myeloma antibodies (GEO GSE222897)." },
-    { "title": "mGluR expression across brain single-cell atlases", "repo": "mglurs-brain-sc-datasets", "summary": "A catalog of public brain single-cell and single-nucleus RNA-seq datasets, mapping GRM1 to GRM8 expression." },
-    { "title": "Antigenic space of GPCR extracellular loops", "repo": "gpcr-ecl-antigenic-space", "summary": "Scoring Class A GPCR extracellular loops and N-termini for phage-display feasibility." }
-  ]
+    {
+      "title": "Phage panning NGS on whole cells",
+      "repo": "glp-1r-phage-ngs",
+      "summary": "Round-by-round enrichment analysis of multi-round whole-cell phage panning against GLP-1R on CHO cells."
+    },
+    {
+      "title": "FBC-seq reanalysis",
+      "repo": "myeloma-mabs-fbc-seq",
+      "summary": "Reanalysis of published whole-cell phage panning sequencing for myeloma antibodies (GEO GSE222897)."
+    },
+    {
+      "title": "mGluR expression across brain single-cell atlases",
+      "repo": "mglurs-brain-sc-datasets",
+      "summary": "A catalog of public brain single-cell and single-nucleus RNA-seq datasets, mapping GRM1 to GRM8 expression."
+    },
+    {
+      "title": "Antigenic space of GPCR extracellular loops",
+      "repo": "gpcr-ecl-antigenic-space",
+      "summary": "Scoring Class A GPCR extracellular loops and N-termini for phage-display feasibility."
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Shivan was excellent to work with. He communicated well in advance, and showed up early for his gig which gave us peace of mind from the start. Shivan played at our grand opening event, and all our guests and staff just loved him. Would definitely recommend!",
+      "name": "M. N."
+    }
+  ],
+  "videos": {
+    "promo": "hqVvNx6tlJU",
+    "services": [
+      "UAI76SHBTUg",
+      "z9rMg_2pDcM"
+    ]
+  },
+  "gallery": [],
+  "pastVenues": "Bay Street, Rivian, Kaiser, Sprouts, country clubs, and the El Cerrito, Emeryville, Diablo Valley and San Mateo farmers markets",
+  "wedding": {
+    "packages": [
+      {
+        "name": "The Ceremony",
+        "price": "$1,200"
+      },
+      {
+        "name": "Ceremony and cocktail hour",
+        "price": "$1,950",
+        "popular": true
+      },
+      {
+        "name": "The full celebration",
+        "price": "$3,200"
+      }
+    ]
+  }
 }

@@ -2,14 +2,16 @@
 import Base from '../layouts/Base.astro';
 const posts = Object.values(import.meta.glob('./rxiv/*.md', { eager: true }))
   .filter((p) => !p.frontmatter.draft)
-  .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
+  .sort((a, b) => String(b.frontmatter.date).localeCompare(String(a.frontmatter.date)));
 ---
 <Base title="RXIV" description="Notes on songs, shows and science from Shivan Luca.">
-  <section class="wrap section">
-    <h1>RXIV</h1>
-    <p class="lede">Notes on songs, shows and science.</p>
-    {posts.length ? (
-      <ul class="list-plain">{posts.map((p) => <li class="entry"><h3><a href={p.url}>{p.frontmatter.title}</a></h3><p>{p.frontmatter.summary}</p></li>)}</ul>
-    ) : <p>The first post arrives with Softest Throes on December 18.</p>}
+  <section class="container band">
+    <div class="panel white">
+      <h1>RXIV</h1>
+      <p>Notes on songs, shows and science.</p>
+      {posts.length ? (
+        <ul class="table-list">{posts.map((p) => <li><div class="meta">{new Date(p.frontmatter.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</div><div><a href={p.url}><strong>{p.frontmatter.title}</strong></a><br />{p.frontmatter.summary}</div></li>)}</ul>
+      ) : <p>The first post arrives with Softest Throes on December 18.</p>}
+    </div>
   </section>
 </Base>

@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Icons from '../components/Icons.astro';
+import Photo from '../components/Photo.astro';
+import site from '../data/site.json';
+---
+<Base title="About" description="Shivan Luca is an Oakland singer-songwriter, producer and live performer who also works as a scientist in the Bay Area.">
+  <section class="intro">
+    <div class="container intro-grid">
+      <div class="panel white intro-card">
+        <h1 class="intro-title">Thanks for checking out my music!</h1>
+        <hr class="rule short" />
+        <p>I'm an independent singer-songwriter and producer, and I play live at public and private events across Northern California. I release my own albums on every major streaming platform and work as a scientist in the Bay Area. Explore the site to find my work, and feel free to reach out.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container band">
+    <div class="split">
+      <div class="panel white">
+        <h2>Making songs</h2>
+        <p>is my passion, and I love the journey: taking "bytes that stick", like feelings, catchy melodies, riffs and poetic lines, and turning the jumble into something with (generously stretchy) cohesion. I love playing, mixing, producing and plugins even more. A 3-minute song is an almost infinite labor of love, and an album is a journey that always has leftovers for a sequel.</p>
+        <p>I also perform from a catalog of {site.live.catalogSize} cover and original songs spanning top 40, adult contemporary, rock, country, R&amp;B and classics from the '60s to today, at bars, restaurants, venues, private parties and corporate events year-round.</p>
+        <Icons set={['facebook','x','instagram','youtube']} />
+        <a class="btn btn-navy" href="/services">Hire me to play</a>
+      </div>
+      <Photo src="/images/about-portrait.jpg" alt="Portrait of Shivan Luca" ar="3/4" label="Portrait coming" />
+    </div>
+  </section>
+
+  <section class="about-me">
+    <div class="container band">
+      <h2 class="big">About me</h2>
+      <p class="lede">To read more about how I approach making music, check out my interviews.</p>
+      <div class="panel pink">
+        <h3>Interviews</h3>
+        <ul class="table-list">
+          {site.interviews.map((i) => (
+            <li>
+              <div class="meta">{new Date(i.date + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}<span>{i.outlet}</span></div>
+              <div>{i.topic}. <a href={i.url}>Read or watch</a></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container band" id="contact">
+    <div class="panel sky contact">
+      <div>
+        <h2>Contact</h2>
+        <hr class="rule" />
+        <p><strong>Direct inquiries</strong><br /><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`tel:+1${site.phone.replace(/-/g, '')}`}>{site.phone}</a></p>
+        <div class="signup">
+          <h3>Join my email list</h3>
+          <p class="small">New songs and shows, a few emails a year.</p>
+          <form class="signup-form" action="#" onsubmit="return false">
+            <label for="em">Email</label>
+            <input id="em" type="email" placeholder="you@example.com" required />
+            <button class="btn btn-navy" type="submit">Join email list</button>
+          </form>
+        </div>
+      </div>
+      <Photo src="/images/contact-art.jpg" alt="Abstract painted road artwork" label="Artwork coming" />
+    </div>
+  </section>
+</Base>
+<style>
+  .intro { background: linear-gradient(rgba(7,5,34,.35), rgba(7,5,34,.6)), linear-gradient(120deg, #3a3060, #6b3a4a 60%, #c25a5a); min-height: 26rem; display: flex; align-items: center; }
+  .intro-grid { display: flex; justify-content: flex-end; padding-block: 3rem; }
+  .intro-card { max-width: 26rem; background: rgba(255,255,255,.88); }
+  .intro-title { font: 500 1.35rem/1.3 var(--body); text-transform: none; }
+  .rule.short { width: 3.5rem; }
+  .split { display: grid; grid-template-columns: 1.4fr 1fr; background: #fff; }
+  .split h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 0.2em; }
+  @media (max-width: 46rem) { .split { grid-template-columns: 1fr; } }
+  .about-me { background: #fff; color: var(--ink); }
+  .big { font: 400 clamp(2.4rem, 5vw, 3.4rem) var(--head); text-transform: none; }
+  .lede { font: 400 1.35rem/1.5 var(--head); margin-bottom: 2rem; }
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+  @media (max-width: 46rem) { .contact { grid-template-columns: 1fr; } }
+  .signup { background: #fff; padding: 1.25rem; margin-top: 1.5rem; }
+  .signup h3 { text-transform: none; font-size: 1.2rem; margin-bottom: 0.25rem; }
+  .signup-form { display: grid; gap: 0.6rem; }
+  .signup-form label { position: absolute; left: -999px; }
+  .signup-form input { font: inherit; padding: 0.7rem 0.8rem; border: 1px solid #666; }
+  .small { font-size: 0.9rem; }
+</style>

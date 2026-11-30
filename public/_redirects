@@ -1,6 +1,5 @@
 /about-8 /epk 301
-/about /epk 301
-/services /live 301
 /blog /rxiv 301
 /post/* /rxiv 301
-/book /live#book 301
+/book /services#quote 301
+/music/softest-throes /music#softest-throes 302

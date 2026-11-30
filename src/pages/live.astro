@@ -1,48 +1,77 @@
 ---
 import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import YouTube from '../components/YouTube.astro';
 import site from '../data/site.json';
-const L = site.live;
-const upcoming = site.shows.filter((s) => new Date(s.date) >= new Date());
+const upcoming = site.shows.filter((s) => new Date(s.date) >= new Date()).sort((x, y) => x.date.localeCompare(y.date));
+const slots = site.gallery.length ? site.gallery : Array.from({ length: 8 }, () => null);
 ---
-<Base title="Live and booking" description="Hire Shivan Luca for live acoustic and looping performances at Bay Area events, hotels, wineries, weddings and parties.">
-  <section class="wrap section">
-    <h1>Live music</h1>
-    <p class="lede">Voice, acoustic guitar and a loop pedal. More than ten years playing corporate and city events and private parties in Southern California, and now all around the Bay Area.</p>
-    <p>Sets mix originals with {L.catalogSize} covers across decades and genres: top 40, adult contemporary, rock, country, R&amp;B and classics. Requests welcome, and with enough notice I'll learn a special song for you.</p>
-    <p>I've played shopping centers, corporate campuses, a health system, a grocery chain, country clubs, hotels and many farmers markets.</p>
-    <div class="actions"><a class="button" href={L.songCatalogPdf}>Song catalog (PDF)</a></div>
-  </section>
-
-  <section class="wrap">
-    <h2>Upcoming shows</h2>
-    {upcoming.length ? (
-      <ul class="list-plain">{upcoming.map((s) => <li class="entry"><h3>{new Date(s.date).toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric' })}</h3><p>{s.venue}, {s.city}</p></li>)}</ul>
-    ) : <p>New dates are posted here as they're booked. Want me at yours? Ask below.</p>}
-  </section>
-
-  <section class="wrap section split">
-    <div>
-      <h3>Events and parties</h3>
-      <p>{L.rate}, within about 150 miles of Oakland. Longer bookings get a lower hourly rate.</p>
-    </div>
-    <div>
-      <h3>Weddings</h3>
-      <p>Songs for the processional and key moments, plus live music for cocktail hour and the reception. <a href={L.weddingPdf}>See wedding packages (PDF)</a>.</p>
-    </div>
-    <div>
-      <h3>Custom songs</h3>
-      <p>Want a song written for someone? Tell me the story and I'll write it.</p>
+<Base title="Live" description="Shivan Luca performs live with voice, guitar and loop pedal across the Bay Area. Photos, videos and upcoming shows.">
+  <section class="container band">
+    <div class="panel bio">
+      <h1>Singer / songwriter / looper</h1>
+      <p class="aside">(in lieu of being a tinkerer, sailor, soldier, or spy)</p>
+      <p>After more than a decade performing across Southern California, at venues from corporate and city events to private parties, I moved to Oakland and now play all around the Bay Area. My sets mix my own music with {site.live.catalogSize} songs spanning many decades and genres.</p>
+      <p>I've played {site.pastVenues}. Interested in booking me? See <a href="/services">services and rates</a>.</p>
     </div>
   </section>
 
-  <section id="book" class="on-night">
-    <div class="wrap section">
-      <h2>Book a performance</h2>
-      <p>Send the date, location, type of event and how long you'd like music. I reply within a day or two with a quote.</p>
-      <div class="actions">
-        <a class="button primary" href={`mailto:${site.email}?subject=Booking%20inquiry`}>Email {site.email}</a>
-        <a class="button" href={`tel:+1${site.phone.replace(/-/g, '')}`}>Call {site.phone}</a>
-      </div>
+  <section class="container" aria-label="Photos">
+    <ul class="gallery">
+      {slots.map((g, i) => (
+        <li>
+          {g ? (
+            <button class="thumb" data-full={g.src} data-alt={g.alt}><img src={g.thumb || g.src} alt={g.alt} loading="lazy" /></button>
+          ) : <Photo label="Photo coming" ar={i % 3 === 0 ? '3/4' : '4/3'} />}
+        </li>
+      ))}
+    </ul>
+    <dialog class="lightbox"><img alt="" /><div class="lb-nav"><button data-dir="-1" aria-label="Previous photo">‹</button><button data-close aria-label="Close">Close</button><button data-dir="1" aria-label="Next photo">›</button></div></dialog>
+  </section>
+
+  <section class="container band">
+    <h2 class="center">Upcoming shows</h2>
+    <div class="cal">
+      {upcoming.length ? (
+        <ul class="table-list">{upcoming.map((s) => (
+          <li><div class="meta">{new Date(s.date + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}<span>{s.time}</span></div><div><strong>{s.venue}</strong>, {s.city}</div></li>
+        ))}</ul>
+      ) : <p>New public dates are posted here as they're booked. Planning an event? <a href="/services#quote">Get a quote</a>.</p>}
     </div>
+  </section>
+
+  <section class="container" style="padding-bottom:4rem">
+    <div class="video-frame"><YouTube id={site.videos.promo} title="Shivan Luca, singer and guitarist for hire, San Francisco Bay Area" /></div>
   </section>
 </Base>
+<style>
+  .bio { background: linear-gradient(135deg, #8ff0d8, #f7b3c6); color: var(--ink); }
+  .bio h1 { margin-bottom: 0; }
+  .aside { font-size: 0.8rem; font-style: italic; opacity: .75; }
+  .gallery { list-style: none; padding: 0; margin: 0; columns: 4 11rem; column-gap: 0.6rem; }
+  .gallery li { break-inside: avoid; margin-bottom: 0.6rem; }
+  .thumb { all: unset; cursor: zoom-in; display: block; }
+  .thumb:focus-visible { outline: 3px solid var(--mint); }
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: 92vw; }
+  .lightbox::backdrop { background: rgba(7,5,34,.92); }
+  .lightbox img { max-height: 80vh; max-width: 92vw; }
+  .lb-nav { display: flex; justify-content: center; gap: 1rem; margin-top: 0.75rem; }
+  .lb-nav button { background: #fff; color: var(--ink); border: 0; padding: 0.5rem 1rem; font: 500 1rem var(--body); cursor: pointer; }
+  .center { text-align: center; color: var(--sky); }
+  .cal { background: #fff; color: var(--ink); padding: 1.5rem 2rem; border-radius: 10px; box-shadow: 0 0 22px rgba(120,140,255,.5); }
+  .video-frame { background: #5bc4a6; padding: 0.75rem; }
+</style>
+<script>
+  const thumbs = [...document.querySelectorAll('.thumb')];
+  const dlg = document.querySelector('.lightbox');
+  const img = dlg?.querySelector('img');
+  let idx = 0;
+  const show = (i) => { idx = (i + thumbs.length) % thumbs.length; img.src = thumbs[idx].dataset.full; img.alt = thumbs[idx].dataset.alt; };
+  thumbs.forEach((t, i) => t.addEventListener('click', () => { show(i); dlg.showModal(); }));
+  dlg?.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (e.target === dlg || b?.hasAttribute('data-close')) dlg.close();
+    else if (b) show(idx + Number(b.dataset.dir));
+  });
+  dlg?.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(idx + 1); if (e.key === 'ArrowLeft') show(idx - 1); });
+</script>
