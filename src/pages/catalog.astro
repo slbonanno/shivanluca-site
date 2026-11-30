@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadCatalog } from '../lib/catalog.js';
+const { covers, originals, total, label } = await loadCatalog();
+const byArtist = covers.reduce((m, s) => ((m[s.artist] ||= []).push(s.song), m), {});
+---
+<Base title="Song catalog" description={`Shivan Luca's live song catalog: ${label} covers and originals for events, weddings and parties.`}>
+  <section class="container band">
+    <div class="panel white cat">
+      <div class="cat-head">
+        <div><h1>Song catalog</h1><p>{label} songs: covers across decades and genres, plus my originals. Requests welcome.</p></div>
+        <div class="tools">
+          <label for="q" class="vh">Search songs or artists</label>
+          <input id="q" type="search" placeholder="Search songs or artists" />
+          <button class="btn btn-navy" onclick="window.print()">Save as PDF</button>
+        </div>
+      </div>
+      {total === 0 ? <p>The catalog is loading from the song sheet on the next update.</p> : (
+        <>
+          <div class="artists">
+            {Object.entries(byArtist).map(([artist, songs]) => (
+              <div class="artist" data-text={(artist + ' ' + songs.join(' ')).toLowerCase()}>
+                <h2>{artist}</h2>
+                <ul>{songs.map((s) => <li>{s}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+          {originals.length > 0 && (
+            <div class="artist orig" data-text={originals.map((o) => o.song).join(' ').toLowerCase() + ' shivan luca originals'}>
+              <h2>Originals by Shivan Luca</h2>
+              <ul class="orig-list">{originals.map((o) => <li>{o.song}</li>)}</ul>
+            </div>
+          )}
+          <p class="none" hidden>No matches. Ask anyway: with enough notice I can learn a special song.</p>
+        </>
+      )}
+    </div>
+  </section>
+</Base>
+<style>
+  .cat-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: end; margin-bottom: 1.5rem; }
+  .tools { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .tools input { font: inherit; padding: .65rem .8rem; border: 1px solid #888; min-width: 15rem; }
+  .vh { position: absolute; left: -999px; }
+  .artists { columns: 3 15rem; column-gap: 2rem; }
+  .artist { break-inside: avoid; margin-bottom: 1rem; }
+  .artist h2 { font: 600 .9rem var(--body); text-transform: none; margin: 0 0 .2rem; color: #2b2e8c; }
+  .artist ul { list-style: none; margin: 0; padding: 0; font-size: .9rem; }
+  .orig { margin-top: 2rem; border-top: 6px solid var(--ink); padding-top: 1rem; }
+  .orig h2 { font: 400 1.4rem var(--head); text-transform: uppercase; color: var(--ink); }
+  .orig-list { columns: 4 10rem; }
+  @media print {
+    .site-head, .site-foot, .tools { display: none !important; }
+    body { background: #fff; }
+    .panel { padding: 0; }
+    .artists { columns: 3; font-size: 9pt; }
+    .orig-list { columns: 4; }
+  }
+</style>
+<script>
+  const q = document.getElementById('q');
+  const items = [...document.querySelectorAll('.artist')];
+  const none = document.querySelector('.none');
+  q?.addEventListener('input', () => {
+    const t = q.value.trim().toLowerCase();
+    let shown = 0;
+    items.forEach((el) => { const hit = !t || el.dataset.text.includes(t); el.hidden = !hit; if (hit) shown++; });
+    if (none) none.hidden = shown > 0;
+  });
+</script>

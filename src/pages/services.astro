@@ -5,7 +5,7 @@ import YouTube from '../components/YouTube.astro';
 import site from '../data/site.json';
 const L = site.live;
 const rows = [
-  { h: 'Parties and events', img: '/images/services-parties.jpg', alt: 'Shivan singing with guitar at a party', body: `${L.rate}, within about 150 miles of Oakland, with lower rates for longer bookings. I play a mix of covers and originals across top 40, adult contemporary, rock, country, R&B and classics. Browse the catalog below and send requests. With enough notice, I'm happy to learn a special song or two.`, cta: ['Song catalog', '#catalog'] },
+  { h: 'Parties and events', img: '/images/services-parties.jpg', alt: 'Shivan singing with guitar at a party', body: `${L.rate}, within about 150 miles of Oakland, with lower rates for longer bookings. I play a mix of covers and originals across top 40, adult contemporary, rock, country, R&B and classics. Browse the catalog below and send requests. With enough notice, I'm happy to learn a special song or two.`, cta: ['Song catalog', '/catalog'] },
   { h: 'Weddings', img: '/images/services-weddings.jpg', alt: 'Shivan playing guitar at a wedding ceremony', body: 'Special songs for the processional and key moments of the ceremony, plus live and recorded music through cocktail hour and the reception. I love working with couples to bring the music they envision to life.', cta: ['Wedding packages', '#weddings'] },
   { h: 'Custom songs', img: '/images/services-custom.jpg', alt: 'Painting of a bird of paradise', body: "I love writing songs. If you have an idea you'd like to bring to life, or want a song written for someone special, get in touch.", cta: ['Ask about a song', `mailto:${site.email}?subject=Custom%20song`] },
 ];
@@ -77,7 +77,8 @@ const rows = [
 
   <section id="catalog" class="container band">
     <h2 class="center">Song catalog</h2>
-    <p class="center-p">{L.catalogSize} songs, updated as I learn new ones. <a href={L.songCatalogPdf}>Download the PDF</a>.</p>
+    <p class="center-p">{L.catalogSize} songs, updated as I learn new ones.</p>
+    <p class="center-p"><a class="btn btn-pill" href="/catalog">Browse and search the catalog</a></p>
   </section>
 </Base>
 <style>

@@ -26,7 +26,7 @@ import e from '../data/epk.json';
 
         <h2>A sample of the {site.live.catalogSize} song catalog</h2>
         <ul class="sample">{e.sample.map(([s, a]) => <li><strong>{s}</strong> {a}</li>)}</ul>
-        <p class="more"><a href="/services#catalog">Full song catalog</a></p>
+        <p class="more"><a href="/catalog">Full song catalog</a></p>
 
         <h2>Select clients and venues</h2>
         <div class="clients">{e.clients.map(([h, list]) => <div><h3>{h}</h3><p>{list}</p></div>)}</div>
