@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import String from '../components/String.astro';
+import site from '../data/site.json';
+const a = site.album;
+const released = new Date() >= new Date(a.releaseDate + 'T00:00:00-08:00');
+const albumLink = released && a.listen ? a.listen : a.presave;
+const nextShow = site.shows.find((s) => new Date(s.date) >= new Date());
+---
+<Base dark>
+  <section slot="hero" class="wrap hero">
+    <p class="when">{released ? 'Out now' : 'New album, December 18, 2026'}</p>
+    <h1>Softest Throes</h1>
+    <String />
+    <p class="lede-dark">{a.blurb}</p>
+    <div class="actions">
+      <a class="button primary" href={albumLink}>{released ? 'Listen to Softest Throes' : 'Pre-save Softest Throes'}</a>
+      <a class="button" href="/music/softest-throes">See the tracklist</a>
+    </div>
+  </section>
+
+  <section class="wrap section split">
+    <div>
+      <h2>Live music for your event</h2>
+      <p>Voice, acoustic guitar and live looping, with {site.live.catalogSize} songs to choose from plus originals. I play corporate events, hotels, wineries, weddings, farmers markets and private parties around the Bay Area.</p>
+      {nextShow && <p>Next show: {nextShow.venue}, {nextShow.city}, {new Date(nextShow.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}.</p>}
+      <div class="actions"><a class="button primary-dark" href="/live#book">Book a performance</a></div>
+    </div>
+    <div>
+      <h2>Also a neuroscientist</h2>
+      <p>By day I work in biotech: a UCLA neuroscience PhD, then antibody discovery and sequencing analysis. My code and data projects are open on GitHub.</p>
+      <div class="actions"><a class="button" href="/science">See the science</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 8vw, 6rem); }
+  .hero h1 { font-size: clamp(3.5rem, 13vw, 10rem); margin: 0; font-variation-settings: 'wdth' 75; line-height: 0.9; color: var(--sky); }
+  .when { color: var(--moon); font-weight: 600; margin-bottom: 0.75rem; }
+  .lede-dark { font-size: 1.2rem; color: var(--lilac); max-width: 50ch; }
+  .primary-dark { background: var(--night); border-color: var(--night); color: var(--sky); }
+</style>

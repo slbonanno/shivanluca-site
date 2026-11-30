@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+const { title, description = site.tagline, dark = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  ['/music', 'Music'],
+  ['/live', 'Live and booking'],
+  ['/science', 'Science'],
+  ['/epk', 'Press kit'],
+  ['/rxiv', 'RXIV'],
+];
+const fullTitle = title ? `${title} | Shivan Luca` : 'Shivan Luca: singer-songwriter and neuroscientist, Bay Area';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class={dark ? 'on-night' : ''}>
+    <header class="wrap site-head">
+      <a class="mark" href="/">Shivan Luca</a>
+      <nav aria-label="Main">
+        <ul>
+          {nav.map(([href, label]) => <li><a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></li>)}
+        </ul>
+      </nav>
+    </header>
+    <slot name="hero" />
+  </div>
+  <main id="main"><slot /></main>
+  <footer class="on-night">
+    <div class="wrap site-foot">
+      <ul>
+        <li><a href={site.links.spotify}>Spotify</a></li>
+        <li><a href={site.links.youtube}>YouTube</a></li>
+        <li><a href={site.links.github}>GitHub</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      </ul>
+      <p class="small">© {new Date().getFullYear()} Shivan Bonanno. Oakland, California.</p>
+    </div>
+  </footer>
+</body>
+</html>

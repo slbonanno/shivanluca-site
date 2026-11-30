@@ -1,0 +1,43 @@
+{
+  "name": "Shivan Luca",
+  "tagline": "Singer-songwriter, live looper and neuroscientist in the Bay Area",
+  "email": "shivanluca@gmail.com",
+  "phone": "213-262-4391",
+  "links": {
+    "spotify": "https://open.spotify.com/artist/4DOA7BiCorxmi4NAHSzy4x",
+    "youtube": "https://www.youtube.com/@shivanluca",
+    "github": "https://github.com/slbonanno"
+  },
+  "album": {
+    "title": "Softest Throes",
+    "releaseDate": "2026-12-18",
+    "presave": "https://distrokid.com/hyperfollow/shivanluca/softest-throes?ref=release",
+    "listen": "",
+    "blurb": "Nine whimsical, poetic pop songs about love, moons and lilac balconies. Out everywhere Friday, December 18, 2026.",
+    "tracks": ["Waves", "Chase the Moon", "Softest Throes", "All Alright", "Fire Grows", "Blue Moon", "Lilacs on Your Balcony", "Lavish Sky", "In All My Dreams"]
+  },
+  "pastReleases": [
+    { "title": "Colors and Windows", "kind": "Album", "note": "Fourth home-studio album: nine linked songs written through a stretch of upheaval.", "url": "https://open.spotify.com/album/3qROP6vCLZRnkFOxTaXX6N" },
+    { "title": "The Valley of Kings", "kind": "Album", "note": "Life, love, conflict and resilience, and the start of a new phase.", "url": "https://open.spotify.com/album/5MSdaBCj8qkNiAUYqhCdgZ" },
+    { "title": "The Isle of Apples", "kind": "Album", "note": "Indie pop about heartbreak and self-acceptance, named for Avalon.", "url": "https://open.spotify.com/artist/4DOA7BiCorxmi4NAHSzy4x" },
+    { "title": "The Eleventh Quarry", "kind": "EP", "note": "From the vault: soul ballads to indie pop.", "url": "https://open.spotify.com/artist/4DOA7BiCorxmi4NAHSzy4x" }
+  ],
+  "shows": [],
+  "live": {
+    "rate": "Starting at $500 for a 2-hour event",
+    "catalogSize": "550+",
+    "songCatalogPdf": "https://www.shivanluca.com/_files/ugd/eb8177_a61f14d5132447b4ae225cadc7878b05.pdf",
+    "weddingPdf": "https://www.shivanluca.com/_files/ugd/eb8177_76cd8a32010c4c71adf8ed6ec42b03a8.pdf"
+  },
+  "interviews": [
+    { "outlet": "Canvas Rebel", "date": "2025-05-29", "topic": "Creative process and being an independent artist", "url": "https://canvasrebel.com/meet-shivan/" },
+    { "outlet": "Indie fferential", "date": "2022-09-18", "topic": "Independent releases and The Isle of Apples", "url": "https://www.shivanluca.com/_files/ugd/eb8177_272833ecb5834d73b0a7ebf01c8cd9ff.pdf" },
+    { "outlet": "qWaqq", "date": "2017-10-06", "topic": "Pursuing music and science together", "url": "https://www.youtube.com/watch?v=Z_zplyp8-tE" }
+  ],
+  "science": [
+    { "title": "Phage panning NGS on whole cells", "repo": "glp-1r-phage-ngs", "summary": "Round-by-round enrichment analysis of multi-round whole-cell phage panning against GLP-1R on CHO cells." },
+    { "title": "FBC-seq reanalysis", "repo": "myeloma-mabs-fbc-seq", "summary": "Reanalysis of published whole-cell phage panning sequencing for myeloma antibodies (GEO GSE222897)." },
+    { "title": "mGluR expression across brain single-cell atlases", "repo": "mglurs-brain-sc-datasets", "summary": "A catalog of public brain single-cell and single-nucleus RNA-seq datasets, mapping GRM1 to GRM8 expression." },
+    { "title": "Antigenic space of GPCR extracellular loops", "repo": "gpcr-ecl-antigenic-space", "summary": "Scoring Class A GPCR extracellular loops and N-termini for phage-display feasibility." }
+  ]
+}

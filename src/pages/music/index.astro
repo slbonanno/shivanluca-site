@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+const a = site.album;
+---
+<Base title="Music" description="Albums and songs by Shivan Luca, including Softest Throes (December 18, 2026).">
+  <section class="wrap section">
+    <h1>Music</h1>
+    <p class="lede">I write, record, produce and mix my songs at home in Oakland.</p>
+  </section>
+  <section class="wrap">
+    <h2><a href="/music/softest-throes">{a.title}</a></h2>
+    <p>{a.blurb}</p>
+  </section>
+  <section class="wrap section">
+    <h2>Earlier releases</h2>
+    <ul class="list-plain">
+      {site.pastReleases.map((r) => (
+        <li class="entry"><h3><a href={r.url}>{r.title}</a></h3><p>{r.kind}. {r.note}</p></li>
+      ))}
+    </ul>
+    <p class="small" style="margin-top:1.5rem">Everything is on <a href={site.links.spotify}>Spotify</a> and other streaming services.</p>
+  </section>
+</Base>

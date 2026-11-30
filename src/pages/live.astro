@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const L = site.live;
+const upcoming = site.shows.filter((s) => new Date(s.date) >= new Date());
+---
+<Base title="Live and booking" description="Hire Shivan Luca for live acoustic and looping performances at Bay Area events, hotels, wineries, weddings and parties.">
+  <section class="wrap section">
+    <h1>Live music</h1>
+    <p class="lede">Voice, acoustic guitar and a loop pedal. More than ten years playing corporate and city events and private parties in Southern California, and now all around the Bay Area.</p>
+    <p>Sets mix originals with {L.catalogSize} covers across decades and genres: top 40, adult contemporary, rock, country, R&amp;B and classics. Requests welcome, and with enough notice I'll learn a special song for you.</p>
+    <p>I've played shopping centers, corporate campuses, a health system, a grocery chain, country clubs, hotels and many farmers markets.</p>
+    <div class="actions"><a class="button" href={L.songCatalogPdf}>Song catalog (PDF)</a></div>
+  </section>
+
+  <section class="wrap">
+    <h2>Upcoming shows</h2>
+    {upcoming.length ? (
+      <ul class="list-plain">{upcoming.map((s) => <li class="entry"><h3>{new Date(s.date).toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric' })}</h3><p>{s.venue}, {s.city}</p></li>)}</ul>
+    ) : <p>New dates are posted here as they're booked. Want me at yours? Ask below.</p>}
+  </section>
+
+  <section class="wrap section split">
+    <div>
+      <h3>Events and parties</h3>
+      <p>{L.rate}, within about 150 miles of Oakland. Longer bookings get a lower hourly rate.</p>
+    </div>
+    <div>
+      <h3>Weddings</h3>
+      <p>Songs for the processional and key moments, plus live music for cocktail hour and the reception. <a href={L.weddingPdf}>See wedding packages (PDF)</a>.</p>
+    </div>
+    <div>
+      <h3>Custom songs</h3>
+      <p>Want a song written for someone? Tell me the story and I'll write it.</p>
+    </div>
+  </section>
+
+  <section id="book" class="on-night">
+    <div class="wrap section">
+      <h2>Book a performance</h2>
+      <p>Send the date, location, type of event and how long you'd like music. I reply within a day or two with a quote.</p>
+      <div class="actions">
+        <a class="button primary" href={`mailto:${site.email}?subject=Booking%20inquiry`}>Email {site.email}</a>
+        <a class="button" href={`tel:+1${site.phone.replace(/-/g, '')}`}>Call {site.phone}</a>
+      </div>
+    </div>
+  </section>
+</Base>

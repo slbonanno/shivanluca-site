@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+const posts = Object.values(import.meta.glob('./rxiv/*.md', { eager: true }))
+  .filter((p) => !p.frontmatter.draft)
+  .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
+---
+<Base title="RXIV" description="Notes on songs, shows and science from Shivan Luca.">
+  <section class="wrap section">
+    <h1>RXIV</h1>
+    <p class="lede">Notes on songs, shows and science.</p>
+    {posts.length ? (
+      <ul class="list-plain">{posts.map((p) => <li class="entry"><h3><a href={p.url}>{p.frontmatter.title}</a></h3><p>{p.frontmatter.summary}</p></li>)}</ul>
+    ) : <p>The first post arrives with Softest Throes on December 18.</p>}
+  </section>
+</Base>

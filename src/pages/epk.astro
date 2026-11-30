@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Press kit" description="Shivan Luca electronic press kit: bio, interviews, links and contact.">
+  <section class="wrap section">
+    <h1>Press kit</h1>
+    <p class="lede">Shivan Luca is an independent singer-songwriter and producer based in Oakland, California.</p>
+    <p>He writes, records and mixes his songs at home and releases them on all streaming services. His new album, Softest Throes, is nine whimsical, poetic pop songs, out December 18, 2026. Live, he performs solo with voice, acoustic guitar and a loop pedal, drawing on {site.live.catalogSize} songs. He also works as a neuroscientist in Bay Area biotech.</p>
+    <p>For fans of Ed Sheeran, Charlie Puth, Lauv and Griff.</p>
+  </section>
+  <section class="wrap">
+    <h2>Interviews</h2>
+    <ul class="list-plain">
+      {site.interviews.map((i) => (
+        <li class="entry"><h3><a href={i.url}>{i.outlet}</a></h3><p>{new Date(i.date + 'T12:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}. {i.topic}.</p></li>
+      ))}
+    </ul>
+  </section>
+  <section class="wrap section">
+    <h2>Contact</h2>
+    <p>Press, booking and licensing: <a href={`mailto:${site.email}`}>{site.email}</a> or {site.phone}.</p>
+  </section>
+</Base>

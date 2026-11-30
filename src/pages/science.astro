@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Science" description="Shivan Bonanno, PhD: neuroscience, antibody discovery and sequencing analysis projects.">
+  <section class="wrap section">
+    <h1>Science</h1>
+    <p class="lede">I'm Shivan Bonanno, a neuroscientist working in Bay Area biotech.</p>
+    <p>I did my PhD in neuroscience at UCLA, then spent several years in antibody discovery, most recently as a senior scientist at OmniAb. My work spans phage display, next-generation sequencing analysis and single-cell genomics.</p>
+  </section>
+  <section class="wrap">
+    <h2>Selected projects</h2>
+    <ul class="list-plain">
+      {site.science.map((p) => (
+        <li class="entry"><h3><a href={`${site.links.github}/${p.repo}`}>{p.title}</a></h3><p>{p.summary}</p></li>
+      ))}
+    </ul>
+    <p class="small" style="margin-top:1.5rem">More on <a href={site.links.github}>GitHub</a>.</p>
+  </section>
+  <div class="section"></div>
+</Base>
