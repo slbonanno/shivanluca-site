@@ -45,7 +45,7 @@ const slots = site.gallery.length ? site.gallery : Array.from({ length: 8 }, () 
   </section>
 </Base>
 <style>
-  .bio { background: linear-gradient(135deg, #8ff0d8, #f7b3c6); color: var(--ink); }
+  .bio { background: linear-gradient(135deg, var(--periwinkle), var(--blush)); color: var(--ink); }
   .bio h1 { margin-bottom: 0; }
   .aside { font-size: 0.8rem; font-style: italic; opacity: .75; }
   .gallery { list-style: none; padding: 0; margin: 0; columns: 4 11rem; column-gap: 0.6rem; }
@@ -53,13 +53,13 @@ const slots = site.gallery.length ? site.gallery : Array.from({ length: 8 }, () 
   .thumb { all: unset; cursor: zoom-in; display: block; }
   .thumb:focus-visible { outline: 3px solid var(--mint); }
   .lightbox { border: 0; padding: 0; background: transparent; max-width: 92vw; }
-  .lightbox::backdrop { background: rgba(7,5,34,.92); }
+  .lightbox::backdrop { background: rgba(19,26,38,.94); }
   .lightbox img { max-height: 80vh; max-width: 92vw; }
   .lb-nav { display: flex; justify-content: center; gap: 1rem; margin-top: 0.75rem; }
   .lb-nav button { background: #fff; color: var(--ink); border: 0; padding: 0.5rem 1rem; font: 500 1rem var(--body); cursor: pointer; }
   .center { text-align: center; color: var(--sky); }
-  .cal { background: #fff; color: var(--ink); padding: 1.5rem 2rem; border-radius: 10px; box-shadow: 0 0 22px rgba(120,140,255,.5); }
-  .video-frame { background: #5bc4a6; padding: 0.75rem; }
+  .cal { background: #fff; color: var(--ink); padding: 1.5rem 2rem; border-radius: 10px; box-shadow: 0 0 22px rgba(163,173,200,.55); }
+  .video-frame { background: var(--dusk); padding: 0.75rem; }
 </style>
 <script>
   const thumbs = [...document.querySelectorAll('.thumb')];

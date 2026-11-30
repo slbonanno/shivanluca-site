@@ -44,19 +44,19 @@ import e from '../data/epk.json';
 </Base>
 <style>
   .sheet { background: #fff; color: #222; max-width: 52rem; margin-inline: auto; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
-  .sh-head, .sh-foot { background: #232323; color: #fff; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 1.75rem 2rem; }
-  .sh-head { border-bottom: 4px solid #c8782a; }
+  .sh-head, .sh-foot { background: var(--night); color: #fff; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 1.75rem 2rem; }
+  .sh-head { border-bottom: 4px solid var(--rose); }
   .sh-head h1 { font: 500 clamp(2rem, 5vw, 2.8rem) var(--head); letter-spacing: .08em; margin: 0; }
-  .sub, .label { color: #e09a4f; font: 500 .78rem var(--body); letter-spacing: .14em; text-transform: uppercase; margin: .3rem 0 0; }
+  .sub, .label { color: var(--blush); font: 500 .78rem var(--body); letter-spacing: .14em; text-transform: uppercase; margin: .3rem 0 0; }
   .contact, .right { display: flex; flex-direction: column; text-align: right; font-size: .85rem; }
   .phone { font: 600 1.15rem var(--body); text-decoration: none; }
   .sh-body { padding: 1.75rem 2rem; }
-  .sh-body h2 { font: 600 .82rem var(--body); letter-spacing: .14em; color: #c0661c; border-bottom: 1px solid #ddd; padding-bottom: .35rem; margin: 1.75rem 0 .9rem; }
+  .sh-body h2 { font: 600 .82rem var(--body); letter-spacing: .14em; color: var(--rose-deep); border-bottom: 1px solid #ddd; padding-bottom: .35rem; margin: 1.75rem 0 .9rem; }
   .about { display: grid; grid-template-columns: 15rem 1fr; gap: 1.5rem; }
   .about h2 { margin-top: 0; }
   .chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1rem 0 0; }
-  .chips li { border: 1px solid #d8c9a8; background: #faf6ec; font: 600 .72rem var(--body); letter-spacing: .1em; text-transform: uppercase; padding: .35rem .6rem; color: #3a3a4a; }
-  .glance { background: #f6f3ea; border: 1px solid #e3dccb; padding: 1rem 1.25rem; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .35rem 2rem; font-size: .88rem; }
+  .chips li { border: 1px solid var(--mist); background: var(--fog); font: 600 .72rem var(--body); letter-spacing: .1em; text-transform: uppercase; padding: .35rem .6rem; color: #3a3a4a; }
+  .glance { background: var(--fog); border: 1px solid var(--mist); padding: 1rem 1.25rem; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .35rem 2rem; font-size: .88rem; }
   .glance div { display: grid; grid-template-columns: 6rem 1fr; }
   .glance dt { font-weight: 700; }
   .glance dd { margin: 0; }
@@ -64,16 +64,16 @@ import e from '../data/epk.json';
   .sample li { break-inside: avoid; padding: .1rem 0; }
   .sample li strong { margin-right: .3rem; }
   .more { font-size: .85rem; margin: .5rem 0 0; }
-  .more a { color: #c0661c; }
+  .more a { color: var(--rose-deep); }
   .clients { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; font-size: .82rem; }
-  .clients h3 { font: 600 .74rem var(--body); letter-spacing: .1em; color: #2b5a8a; margin-bottom: .3rem; }
+  .clients h3 { font: 600 .74rem var(--body); letter-spacing: .1em; color: var(--slate); margin-bottom: .3rem; }
   .q-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #ddd; margin-top: 1.75rem; }
   .q-head h2 { border: 0; margin: 0 0 .35rem; }
-  .q-head span { font: 600 .74rem var(--body); letter-spacing: .1em; color: #2b5a8a; text-transform: uppercase; }
+  .q-head span { font: 600 .74rem var(--body); letter-spacing: .1em; color: var(--slate); text-transform: uppercase; }
   .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1rem; }
-  .quotes figure { margin: 0; border-left: 3px solid #c8782a; padding-left: .8rem; font-size: .85rem; }
+  .quotes figure { margin: 0; border-left: 3px solid var(--rose); padding-left: .8rem; font-size: .85rem; }
   .quotes blockquote { margin: 0 0 .4rem; font-style: italic; }
-  .quotes figcaption { color: #2b5a8a; font-weight: 600; font-size: .78rem; }
+  .quotes figcaption { color: var(--slate); font-weight: 600; font-size: .78rem; }
   .dl { text-align: center; margin: 1.5rem auto 0; max-width: none; }
   @media (max-width: 46rem) { .about, .glance, .clients, .quotes { grid-template-columns: 1fr; } .contact, .right { text-align: left; } .sh-head, .sh-body, .sh-foot { padding-inline: 1.25rem; } }
   @media print { .site-head, .site-foot, .dl { display: none; } .sheet { box-shadow: none; } }
