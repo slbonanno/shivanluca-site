@@ -8,6 +8,7 @@ import site from '../data/site.json';
 <Base title="About" description="Shivan Luca is an Oakland singer-songwriter, producer and live performer who also works as a scientist in the Bay Area.">
   <section class="intro">
     <div class="container intro-grid">
+      <Photo src="/images/about-intro.jpg" alt="Sunset rooftop set with a crescent moon over the city" ar="4/3" class="intro-photo" />
       <div class="panel white intro-card">
         <h1 class="intro-title">Thanks for checking out my music!</h1>
         <hr class="rule short" />
@@ -61,7 +62,9 @@ import site from '../data/site.json';
 </Base>
 <style>
   .intro { background: linear-gradient(rgba(19,26,38,.25), rgba(19,26,38,.5)), linear-gradient(120deg, #2e3a50, #5e6776 55%, #b29c9f); min-height: 26rem; display: flex; align-items: center; }
-  .intro-grid { display: flex; justify-content: flex-end; padding-block: 3rem; }
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: stretch; padding-block: 3rem; }
+  .intro-grid :global(.intro-photo) { height: 100%; min-height: 18rem; }
+  @media (max-width: 48rem) { .intro-grid { grid-template-columns: 1fr; } .intro-grid :global(.intro-photo) { height: auto; min-height: 0; } }
   .intro-card { max-width: 26rem; background: rgba(255,255,255,.88); }
   .intro-title { font: 500 1.35rem/1.3 var(--body); text-transform: none; }
   .rule.short { width: 3.5rem; }

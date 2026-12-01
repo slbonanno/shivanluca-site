@@ -57,7 +57,7 @@ const albumLink = released && a.listen ? a.listen : a.presave;
   @media (max-width: 46rem) { .hero { grid-template-columns: 1fr; } }
   .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 18rem)); justify-content: center; gap: 1.5rem; padding-bottom: clamp(2.5rem, 7vw, 4.5rem); }
   .card { background: var(--sky); color: var(--ink); text-decoration: none; text-align: center; padding: 1.5rem 1.5rem 1.25rem; }
-  .card :global(.round) { width: 62%; margin: 0 auto 1rem; }
+  .card :global(.round) { width: 100% !important; aspect-ratio: 1; margin: 0 auto 1rem; }
   .card h2 { font-size: 1.35rem; text-transform: none; }
   .card h2 span { background: var(--peach); padding: 0 0.3rem; text-decoration: underline; text-underline-offset: 0.2em; }
   .card:nth-child(2) h2 span { background: none; }
