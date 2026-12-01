@@ -26,7 +26,7 @@
     "releaseDate": "2026-12-18",
     "presave": "https://distrokid.com/hyperfollow/shivanluca/softest-throes?ref=release",
     "listen": "",
-    "blurb": "Nine whimsical, poetic pop songs about love, moons and lilac balconies. Out everywhere Friday, December 18, 2026.",
+    "blurb": "Nine new songs. Out everywhere Friday, December 18, 2026.",
     "tracks": [
       "Waves",
       "Chase the Moon",
@@ -55,7 +55,7 @@
         "#e8d9db"
       ],
       "ink": "#2e2228",
-      "note": "My fourth home-studio album, a nod to a \"nine track state of mind\" (thanks, Charlie Puth). The nine songs stand alone and also link up into one story, written through upheaval and an uncertain, exciting future."
+      "note": "My fourth home-studio album, the one that carried me from LA to my new life in the Bay Area."
     },
     {
       "title": "The Valley of Kings",
@@ -67,7 +67,7 @@
         "#bfb09a"
       ],
       "ink": "#2e2619",
-      "note": "The mysteries of life and love, conflict and resolution, tenderness and resilience. It marks a page turn in a musical story arc and serves as a prelude to two more albums."
+      "note": "The mysteries of life and love: a serious reflection, acknowledging that the intensity of human experience is sometimes overwrought."
     },
     {
       "title": "The Isle of Apples",
@@ -79,7 +79,7 @@
         "#a3858c"
       ],
       "ink": "#f3ecee",
-      "note": "Indie and alternative pop weaving a winding road through dreams, heartache, heartbreak and redemption. The title nods to Avalon, the mythical island of King Arthur."
+      "note": "A nod to Avalon, the mythical island of King Arthur, with themes of dreaming, heartache, heartbreak and redemption."
     },
     {
       "title": "The Eleventh Quarry",
@@ -91,7 +91,7 @@
         "#3d5268"
       ],
       "ink": "#d7dfeb",
-      "note": "From the vault: a chase for something elusive, from soulful ballads to indie pop. Each track stands alone and is part of a greater picture."
+      "note": "From the vault: a chase for something elusive, from soulful ballads to indie pop."
     },
     {
       "title": "Albero Della Vita",
@@ -103,13 +103,13 @@
         "#7f8ea8"
       ],
       "ink": "#eef1f6",
-      "note": "Eleven songs from 2020."
+      "note": "Eleven songs from 2020, my first delve into marrying acoustic and electronic production."
     }
   ],
   "shows": [],
   "live": {
     "rate": "Starting at $500 for a 2-hour event",
-    "catalogSize": "600+",
+    "catalogSize": "650+",
     "songCatalogPdf": "https://www.shivanluca.com/_files/ugd/eb8177_a61f14d5132447b4ae225cadc7878b05.pdf",
     "weddingPdf": "/files/shivan-luca-wedding-packages.pdf"
   },
@@ -279,12 +279,12 @@
     {
       "src": "/images/gallery/rooftop-sunset.jpg",
       "thumb": "/images/gallery/rooftop-sunset-t.jpg",
-      "alt": "Sunset rooftop set with a crescent moon over the city"
+      "alt": "Rooftop Cinema (DTLA)"
     },
     {
       "src": "/images/gallery/garden.jpg",
       "thumb": "/images/gallery/garden-t.jpg",
-      "alt": "Playing an outdoor garden party under white fringed umbrellas"
+      "alt": "Housing grand opening (LA)"
     },
     {
       "src": "/images/gallery/p5.jpg",
@@ -352,7 +352,7 @@
       "alt": "Singing in a dim club with an acoustic guitar"
     }
   ],
-  "pastVenues": "Bay Street, Rivian, Kaiser, Sprouts, country clubs, and the El Cerrito, Emeryville, Diablo Valley and San Mateo farmers markets",
+  "pastVenues": "Bay Street, Rivian, Kaiser, Sprouts, country clubs, Hotel Shattuck, Menlo Tavern, and the El Cerrito, Emeryville, Diablo Valley and San Mateo farmers markets",
   "wedding": {
     "packages": [
       {
@@ -472,6 +472,6 @@
   "emailList": {
     "provider": "kit",
     "kitFormId": "10261884",
-    "pitch": "New songs, show dates and the occasional behind-the-scenes note. A few emails a year, never more than one a month."
+    "pitch": "Album release and show announcements."
   }
 }

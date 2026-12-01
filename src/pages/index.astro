@@ -19,7 +19,7 @@ const albumLink = released && a.listen ? a.listen : a.presave;
           <p class="album-name">Softest Throes · Dec 18, 2026</p>
         </div>
         <Icons />
-        <p class="hero-copy">{released ? 'Nine new songs, out now wherever you listen to music.' : 'Nine new songs arrive December 18. Pre-save it now, and catch up on past releases wherever you listen to music.'}</p>
+        <p class="hero-copy">{released ? 'Nine new songs, out now wherever you listen to music.' : 'Nine new songs, out everywhere December 18. Pre-save now, and catch up on past releases wherever you listen to music.'}</p>
         <a class="btn btn-lime" href={albumLink}>{released ? 'Listen now' : 'Pre-save'}</a>
         <hr class="rule bottom" />
       </div>
@@ -31,12 +31,12 @@ const albumLink = released && a.listen ? a.listen : a.presave;
     <a class="card" href="/music">
       <Photo src="/images/songs-icon.jpg" alt="" class="round" label="Image coming" />
       <h2><span>Songs</span></h2>
-      <p>I love writing songs, then recording and producing them. Find my music on your favorite streaming platform.</p>
+      <p>Learning to write and produce my own music has been a lifelong journey. You can find my music on your favorite streaming platform.</p>
     </a>
     <a class="card" href="/live">
       <Loop src="/video/live-icon.mp4" poster="/video/live-icon.jpg" alt="Shivan performing live with guitar" class="round" ar="1" label="Image coming" />
       <h2><span>Live music</span></h2>
-      <p>My own songs plus {site.live.catalogSize} covers, live with guitar and loop pedal at public and private events across the Bay Area.</p>
+      <p>I perform from a catalog of {site.live.catalogSize} cover and original songs, live-looping my guitar and singing at public and private events across the Bay Area.</p>
     </a>
   </section>
 
