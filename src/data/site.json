@@ -19,7 +19,9 @@
     "pressKit": "https://drive.google.com/drive/folders/1Xjo8pPjZkWlZwsOS_83hNmMraADQ9IGh",
     "orcid": "https://orcid.org/0000-0003-1016-9427",
     "bibliography": "https://www.ncbi.nlm.nih.gov/myncbi/shivan.bonanno.2/bibliography/public/",
-    "calendarEmbed": "https://calendar.google.com/calendar/embed?src=shivanluca%40gmail.com&ctz=America%2FLos_Angeles&mode=MONTH&showTitle=0&showPrint=0&showCalendars=0&showTabs=0"
+    "calendarEmbed": "https://calendar.google.com/calendar/embed?src=shivanluca%40gmail.com&ctz=America%2FLos_Angeles&mode=MONTH&showTitle=0&showPrint=0&showCalendars=0&showTabs=0",
+    "linkedin": "https://www.linkedin.com/in/shivan-bonanno",
+    "cv": "/files/shivan-bonanno-cv.pdf"
   },
   "album": {
     "title": "Softest Throes",
@@ -133,60 +135,137 @@
       "url": "https://www.youtube.com/watch?v=Z_zplyp8-tE"
     }
   ],
-  "science": [
-    {
-      "title": "mGluR expression across the mouse brain",
-      "repo": "mglurs-brain-sc-datasets",
-      "summary": "Where the eight metabotropic glutamate receptors (Grm1 to Grm8) are expressed, by fine cell type and brain region, in the Allen Whole Mouse Brain single-cell atlas, with a focus on circuits relevant to depression and Parkinson's disease.",
-      "figs": [
-        {
-          "src": "/images/science/mglur-umap-aca.jpg",
-          "alt": "UMAPs of Grm1 to Grm8 expression across anterior cingulate cells",
-          "caption": "Grm1 to Grm8 expression across about 103,000 anterior cingulate cells."
-        },
-        {
-          "src": "/images/science/mglur-region-heatmap.jpg",
-          "alt": "Heatmap of Grm1 to Grm8 expression in glutamatergic and GABAergic neurons across brain regions",
-          "caption": "Grm1 to Grm8 in glutamatergic and GABAergic neurons of the focus regions."
-        }
-      ]
-    },
-    {
-      "title": "Antigenic space of GPCR extracellular loops",
-      "repo": "gpcr-ecl-antigenic-space",
-      "summary": "How much distinct antibody-accessible surface the N-terminus and extracellular loops offer across the Class A GPCR repertoire, and which loops suit peptide display versus cell-surface formats.",
-      "figs": [
-        {
-          "src": "/images/science/gpcr-diversity.jpg",
-          "alt": "Physicochemical and sequence diversity of GPCR N-termini and extracellular loops",
-          "caption": "Sequence and physicochemical diversity of the N-terminus and ECL1 to ECL3."
-        },
-        {
-          "src": "/images/science/gpcr-displayability.jpg",
-          "alt": "Display tractability and recommended construct format per loop",
-          "caption": "Display tractability and recommended construct format per loop."
-        }
-      ]
-    },
-    {
-      "title": "Whole-cell phage panning NGS (FBC-seq)",
-      "repo": "myeloma-mabs-fbc-seq",
-      "summary": "Reanalysis of published Fab-phage panning on myeloma cell lines versus healthy PBMCs (Cyr, Wilson et al., J Mol Biol 2023; GEO GSE222897): HCDR3 counts and differential enrichment to call myeloma-specific binders.",
-      "figs": [
-        {
-          "src": "/images/science/fbc-panning.jpg",
-          "alt": "Schematic of two-round FBC-seq panning",
-          "caption": "Panning design: two rounds on cells, round 2 sequenced."
-        }
-      ]
-    },
-    {
-      "title": "Round-by-round phage panning analysis",
-      "repo": "glp-1r-phage-ngs",
-      "summary": "A Python pipeline for per-clone enrichment, target-versus-parental specificity and diversity collapse across panning rounds. Validated on simulated data; built to take real count tables.",
-      "figs": []
-    }
-  ],
+  "science": {
+    "intro": "I also work in biotech in the Bay Area. I studied MCB at UC Berkeley and neuroscience at UCLA, then moved into industry working on transgenic models for antibody discovery. I recently went back to neuroscience, working on an assay to determine treatment efficacy for a drug targeting ALS, and have been enjoying exploring regression analyses. Most of my experience is in the wet lab, including phage display, next-generation sequencing analysis and single-cell genomics, as well as broad molecular and biochemical techniques. I'm also interested in leveraging modern automation and data integration methods to streamline wet- and dry-lab workflows, particularly to facilitate meticulous and effortless tracking of metadata that can enable valuable analyses comparing recent projects to historical data.",
+    "projects": [
+      {
+        "title": "Single-cell multi-omics: Perturb-seq and CITE-seq",
+        "techniques": "CRISPR screens read out by scRNA-seq, surface-protein (ADT) profiling, pseudobulk differential expression, reference mapping, Python (scanpy) and R (Seurat)",
+        "vignettes": [
+          {
+            "title": "Perturb-CITE-seq in melanoma (Frangieh et al. 2021)",
+            "repo": "perturb-cite-seq-frangieh2021-gxe",
+            "summary": "The data are about 218,000 melanoma cells from a pooled CRISPR knockout screen (248 targets) in three settings: untreated, interferon-gamma, and T-cell co-culture, read out by RNA and a 20-antibody surface panel. The question was which knockouts change their effect depending on the immune setting. Ranking knockouts by how much their expression signature grows under interferon-gamma, the top five were the interferon pathway itself (STAT1, IFNGR2, JAK2, IFNGR1, JAK1), recovered without being told to look.",
+            "figs": [
+              {
+                "src": "/images/science/frangieh-embedding.jpg",
+                "alt": "UMAPs of melanoma cells by cluster, condition and knockout",
+                "caption": "Cells separate by treatment condition, not by knockout."
+              },
+              {
+                "src": "/images/science/frangieh-context.jpg",
+                "alt": "Context dependence of knockout effects, with the JAK/STAT cascade ranked first",
+                "caption": "The JAK/STAT cascade tops the list of knockouts amplified by interferon-gamma."
+              }
+            ],
+            "wide": true
+          },
+          {
+            "title": "CRISPRa Perturb-seq in K562 cells (Norman et al. 2019)",
+            "repo": "perturb-seq-norman2019",
+            "summary": "The data are about 102,000 K562 leukemia cells after QC, each carrying CRISPR activation of one of 105 genes. The question was which activated genes push cells into distinct states and which share downstream programs. Clustering cells without using the perturbation labels still showed that activating CEBPA, CEBPB or CEBPE drives cells toward a myeloid-like state, and grouping the genes by their expression signatures yielded clusters with shared biology.",
+            "figs": [
+              {
+                "src": "/images/science/norman-umap.jpg",
+                "alt": "UMAP of K562 cells labeled by cell state",
+                "caption": "Cell states found without using perturbation labels."
+              },
+              {
+                "src": "/images/science/norman-manifold.jpg",
+                "alt": "UMAP of perturbations grouped by similarity of their expression signatures",
+                "caption": "Perturbations grouped by the similarity of their downstream expression changes."
+              }
+            ]
+          },
+          {
+            "title": "CITE-seq reference mapping in PBMCs",
+            "repo": "PBMC-CITE-seq-ADT-azimuth-mapping",
+            "summary": "The data are a 10x Genomics demo of about 10,300 blood immune cells measured for RNA and a lineage antibody panel, mapped onto the 161,764-cell Hao et al. 2021 reference. The question was whether cell types map cleanly from RNA alone and what the protein layer adds. Mapping gave the expected blood composition, and surface CD3 protein identified 189 of 5,980 T cells (3.2%) whose CD3 RNA had dropped out completely.",
+            "figs": [
+              {
+                "src": "/images/science/pbmc-azimuth.jpg",
+                "alt": "Azimuth reference mapping of PBMCs at three annotation levels, with antibody overlay",
+                "caption": "Cells mapped onto the reference at three levels of annotation, with antibody signal overlaid."
+              },
+              {
+                "src": "/images/science/pbmc-dropout.jpg",
+                "alt": "CD3 antibody signal in T cells with and without CD3 RNA detected",
+                "caption": "Protein signal recovers T cells whose CD3 RNA was not detected."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Prostate cancer RNA-seq: tumor vs normal, grade and subtypes",
+        "repo": "tcga-prad-rnaseq-ml-classifier",
+        "techniques": "bulk RNA-seq, paired DESeq2, regularized logistic regression, k-means clustering, pathway and transcription-factor activity analysis, Python",
+        "wide": true,
+        "summary": "The data are 554 TCGA prostate adenocarcinoma RNA-seq samples (501 tumor, 52 normal, including matched pairs). The questions were which genes separate tumor from normal, whether expression predicts high Gleason grade, and whether tumors fall into subtypes. Known markers (AMACR, PCA3, ERG, KLK3) came back as expected, while an unsupervised tumor split tracked immune and stromal markers rather than grade, most likely reflecting the tumor microenvironment.",
+        "figs": [
+          {
+            "src": "/images/science/tcga-volcano.jpg",
+            "alt": "Volcano plot of tumor versus normal differential expression",
+            "caption": "Tumor versus normal, paired by patient."
+          },
+          {
+            "src": "/images/science/tcga-markers.jpg",
+            "alt": "Marker expression compared between two tumor clusters",
+            "caption": "Immune and stromal markers differ most between the two tumor clusters."
+          }
+        ]
+      },
+      {
+        "title": "mGluR expression across the mouse brain",
+        "repo": "mglurs-brain-sc-datasets",
+        "techniques": "public single-cell atlas curation, scRNA-seq analysis, Python (scanpy)",
+        "summary": "The data are the Allen Whole Mouse Brain single-cell atlas, subset to regions relevant to depression and Parkinson's disease. The question was where the eight metabotropic glutamate receptors (Grm1 to Grm8) are expressed, by fine cell type and brain region. Maps and heatmaps show their expression across these cell types and regions.",
+        "figs": [
+          {
+            "src": "/images/science/mglur-umap-aca.jpg",
+            "alt": "UMAPs of Grm1 to Grm8 expression across anterior cingulate cells",
+            "caption": "Grm1 to Grm8 expression across about 103,000 anterior cingulate cells."
+          },
+          {
+            "src": "/images/science/mglur-region-heatmap.jpg",
+            "alt": "Heatmap of Grm1 to Grm8 expression in glutamatergic and GABAergic neurons across brain regions",
+            "caption": "Grm1 to Grm8 in glutamatergic and GABAergic neurons of the focus regions."
+          }
+        ]
+      },
+      {
+        "title": "Antigenic space of GPCR extracellular loops",
+        "repo": "gpcr-ecl-antigenic-space",
+        "techniques": "sequence and physicochemical feature analysis, phage-display feasibility scoring, Python",
+        "summary": "The data are the sequences of the N-terminus and extracellular loops across the Class A GPCR repertoire. The question was how much distinct antibody-accessible surface these regions offer. Each loop is scored for diversity and for whether it suits peptide display or a cell-surface format.",
+        "figs": [
+          {
+            "src": "/images/science/gpcr-diversity.jpg",
+            "alt": "Physicochemical and sequence diversity of GPCR N-termini and extracellular loops",
+            "caption": "Sequence and physicochemical diversity of the N-terminus and ECL1 to ECL3."
+          },
+          {
+            "src": "/images/science/gpcr-displayability.jpg",
+            "alt": "Display tractability and recommended construct format per loop",
+            "caption": "Display tractability and recommended construct format per loop."
+          }
+        ]
+      },
+      {
+        "title": "Whole-cell phage panning NGS (FBC-seq)",
+        "repo": "myeloma-mabs-fbc-seq",
+        "techniques": "phage display, Fab library NGS, HCDR3 counting, differential enrichment",
+        "summary": "The data are published Fab-phage panning on myeloma cell lines versus healthy blood cells (Cyr, Wilson et al., J Mol Biol 2023; GEO GSE222897). The question was which antibody clones bind myeloma cells specifically. HCDR3 counts are compared between selections to call myeloma-specific binders.",
+        "figs": [
+          {
+            "src": "/images/science/fbc-panning.jpg",
+            "alt": "Schematic of two-round FBC-seq panning",
+            "caption": "Panning design: two rounds on cells, round 2 sequenced."
+          }
+        ]
+      }
+    ]
+  },
   "testimonials": [
     {
       "quote": "We hired Shivan for my baby shower and he brought the vibes! Such a great selection of cover songs, and everyone complimented how amazing he was.",
@@ -505,5 +584,49 @@
     "provider": "kit",
     "kitFormId": "10261884",
     "pitch": "Album release and show announcements."
-  }
+  },
+  "publications": [
+    [
+      "2024",
+      "Bonanno SL, Sanfilippo P, Eamani A, Sampson MM, Kandagedon B, Li K, Burns GD, Makar MM, Zipursky SL, Krantz DE",
+      "Constitutive and conditional epitope-tagging of endogenous G-protein coupled receptors in Drosophila",
+      "J Neurosci 44(33)",
+      "https://doi.org/10.1523/jneurosci.2377-23.2024"
+    ],
+    [
+      "2023",
+      "Bonanno SL, Krantz DE",
+      "Transcriptional changes in specific subsets of Drosophila neurons following inhibition of the serotonin transporter",
+      "Transl Psychiatry 13:226",
+      "https://doi.org/10.1038/s41398-023-02521-3"
+    ],
+    [
+      "2023",
+      "Asuncion JD, Eamani A, Rohrbach EW, Knapp EM, Deshpande SA, Bonanno SL, Murphy JE, Lawal HO, Krantz DE",
+      "Precise CRISPR-Cas9-mediated mutation of a membrane trafficking domain in the Drosophila vesicular monoamine transporter gene",
+      "Curr Res Physiol 6",
+      "https://doi.org/10.1016/j.crphys.2023.100101"
+    ],
+    [
+      "2022",
+      "Knapp EM, Kaiser A, Arnold RC, Sampson MM, Ruppert M, Xu L, Anderson MI, Bonanno SL, Scholz H, Donlea JM, Krantz DE",
+      "Mutation of the Drosophila melanogaster serotonin transporter dSERT impacts sleep, courtship, and feeding behaviors",
+      "PLoS Genet 18(11)",
+      "https://doi.org/10.1371/journal.pgen.1010289"
+    ],
+    [
+      "2020",
+      "Sampson MM, Myers Gschweng KM, Hardcastle BJ, Bonanno SL, Sizemore TR, Arnold RC, Gao F, Dacks AM, Frye MA, Krantz DE",
+      "Serotonergic modulation of visual neurons in Drosophila melanogaster",
+      "PLoS Genet 16(8)",
+      "https://doi.org/10.1371/journal.pgen.1009003"
+    ],
+    [
+      "2018",
+      "Octeau JC, Chai H, Jiang R, Bonanno SL, Martin KC, Khakh BS",
+      "An optical neuron-astrocyte proximity assay at synaptic distance scales",
+      "Neuron 98(1)",
+      "https://doi.org/10.1016/j.neuron.2018.03.003"
+    ]
+  ]
 }

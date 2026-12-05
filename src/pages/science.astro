@@ -1,30 +1,63 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
+const sci = site.science;
+const pubs = site.publications;
 ---
 <Base title="Science" description="Shivan Bonanno, PhD: neuroscience, antibody discovery and sequencing analysis projects.">
   <section class="container band">
     <div class="panel sky">
       <h1>Science</h1>
       <hr class="rule" />
-      <p>I studied neuroscience at UC Berkeley and UCLA, then moved up to the Bay Area to work in antibody discovery, most recently as a senior scientist at OmniAb. I'm now a scientist at Trace Neuroscience, working on a treatment for ALS. My work spans phage display, next-generation sequencing analysis and single-cell genomics, as well as broad molecular and biochemical techniques.</p>
+      <p>{sci.intro}</p>
+      <p class="sci-links"><a href={site.links.cv}>CV (PDF)</a> <a href={site.links.linkedin}>LinkedIn</a> <a href={site.links.github}>GitHub</a> <a href="#publications">Publications</a></p>
     </div>
   </section>
-  <section class="container" style="padding-bottom:4rem">
-    {site.science.map((p) => (
+  <section class="container" style="padding-bottom:2rem">
+    {sci.projects.map((p) => (
       <div class="panel white sci">
         <h2>{p.title}</h2>
-        <p>{p.summary}</p>
-        {p.figs.length > 0 && <div class="sci-figs">{p.figs.map((f) => <figure><img src={f.src} alt={f.alt} loading="lazy" /><figcaption>{f.caption}</figcaption></figure>)}</div>}
-        <p><a href={`${site.links.github}/${p.repo}`}>Code and details on GitHub</a></p>
+        <p class="tech"><strong>Techniques:</strong> {p.techniques}</p>
+        {p.vignettes ? p.vignettes.map((v) => (
+          <div class="vig">
+            <h3>{v.title}</h3>
+            <p>{v.summary}</p>
+            <div class={v.wide ? "sci-figs one" : "sci-figs"}>{v.figs.map((f) => <figure><img src={f.src} alt={f.alt} loading="lazy" /><figcaption>{f.caption}</figcaption></figure>)}</div>
+            <p><a href={`${site.links.github}/${v.repo}`}>Code and details on GitHub</a></p>
+          </div>
+        )) : (
+          <>
+            <p>{p.summary}</p>
+            <div class={p.wide ? 'sci-figs one' : 'sci-figs'}>{p.figs.map((f) => <figure><img src={f.src} alt={f.alt} loading="lazy" /><figcaption>{f.caption}</figcaption></figure>)}</div>
+            <p><a href={`${site.links.github}/${p.repo}`}>Code and details on GitHub</a></p>
+          </>
+        )}
       </div>
     ))}
-    <p class="center" style="margin-top:1.5rem">All code on <a href={site.links.github}>GitHub</a>. Publications on <a href={site.links.bibliography}>NCBI</a> and <a href={site.links.orcid}>ORCID</a>.</p>
+  </section>
+  <section class="container" id="publications" style="padding-bottom:4rem;scroll-margin-top:5rem">
+    <div class="panel white">
+      <h2>Publications</h2>
+      <ul class="pubs">
+        {pubs.map(([yr, au, ti, jr, url]) => (
+          <li>{au.split(', ').map((a, i, arr) => <><span class={a.startsWith('Bonanno') ? 'me' : ''}>{a}</span>{i < arr.length - 1 ? ', ' : ''}</>)} ({yr}). {ti}. <em>{jr}</em>. <a href={url}>{url.replace('https://doi.org/', 'doi:')}</a></li>
+        ))}
+      </ul>
+      <p>Also on <a href={site.links.bibliography}>NCBI</a> and <a href={site.links.orcid}>ORCID</a>.</p>
+    </div>
   </section>
 <style>
   .sci { margin-bottom: 1.5rem; }
+  .tech { font-size: .95rem; }
+  .vig { border-top: 1px solid #0002; margin-top: 1.5rem; padding-top: .5rem; }
+  .vig h3 { margin: .8rem 0 .4rem; }
+  .sci-links a { margin-right: 1.25rem; font-weight: 600; }
   .sci-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .sci-figs.one { grid-template-columns: 1fr; }
   .sci-figs img { width: 100%; height: auto; background: #fff; border: 1px solid #0001; }
   .sci-figs figcaption { font-size: .85rem; margin-top: .4rem; }
+  .pubs { padding-left: 1.2rem; }
+  .pubs li { margin-bottom: .8rem; line-height: 1.45; }
+  .pubs .me { font-weight: 700; }
 </style>
 </Base>
