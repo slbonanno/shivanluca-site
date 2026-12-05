@@ -29,7 +29,7 @@ const slots = site.gallery.length ? site.gallery : Array.from({ length: 8 }, () 
     <dialog class="lightbox"><img alt="" /><div class="lb-nav"><button data-dir="-1" aria-label="Previous photo">‹</button><button data-close aria-label="Close">Close</button><button data-dir="1" aria-label="Next photo">›</button></div></dialog>
   </section>
 
-  <section class="container band" id="calendar">
+  <section class="container band" id="calendar" style="scroll-margin-top:5rem">
     <h2 class="center">Upcoming shows</h2>
     <div class="cal">
       {upcoming.length ? (
@@ -52,6 +52,13 @@ const slots = site.gallery.length ? site.gallery : Array.from({ length: 8 }, () 
     <p class="center" style="margin-top:1.5rem"><a class="btn btn-pill" href={site.links.youtube}>More on YouTube</a></p>
   </section>
 </Base>
+<script>
+  const h = location.hash;
+  if (h) {
+    const go = () => document.querySelector(h)?.scrollIntoView();
+    window.addEventListener('load', () => { go(); setTimeout(go, 400); });
+  }
+</script>
 <style>
   .bio { background: linear-gradient(135deg, var(--periwinkle), var(--blush)); color: var(--ink); }
   .bio h1 { margin-bottom: 0; }
