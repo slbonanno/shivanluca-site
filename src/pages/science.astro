@@ -7,18 +7,24 @@ import site from '../data/site.json';
     <div class="panel sky">
       <h1>Science</h1>
       <hr class="rule" />
-      <p>I studied neuroscience at UC Berkeley and UCLA, then moved up to the Bay Area to work in antibody discovery, and recently transitioned back into neuroscience, working on a treatment for ALS. My work spans phage display, next-generation sequencing analysis and single-cell genomics, as well as broad molecular and biochemical techniques.</p>
+      <p>I studied neuroscience at UC Berkeley and UCLA, then moved up to the Bay Area to work in antibody discovery, most recently as a senior scientist at OmniAb. I'm now a scientist at Trace Neuroscience, working on a treatment for ALS. My work spans phage display, next-generation sequencing analysis and single-cell genomics, as well as broad molecular and biochemical techniques.</p>
     </div>
   </section>
   <section class="container" style="padding-bottom:4rem">
-    <div class="panel white">
-      <h2>Selected projects</h2>
-      <ul class="table-list">
-        {site.science.map((p) => (
-          <li><div class="meta"><a href={`${site.links.github}/${p.repo}`}><strong>{p.title}</strong></a><span>{p.repo}</span></div><div>{p.summary}</div></li>
-        ))}
-      </ul>
-      <p style="margin-top:1.5rem">Code on <a href={site.links.github}>GitHub</a>. Publications on <a href={site.links.bibliography}>NCBI</a> and <a href={site.links.orcid}>ORCID</a>.</p>
-    </div>
+    {site.science.map((p) => (
+      <div class="panel white sci">
+        <h2>{p.title}</h2>
+        <p>{p.summary}</p>
+        {p.figs.length > 0 && <div class="sci-figs">{p.figs.map((f) => <figure><img src={f.src} alt={f.alt} loading="lazy" /><figcaption>{f.caption}</figcaption></figure>)}</div>}
+        <p><a href={`${site.links.github}/${p.repo}`}>Code and details on GitHub</a></p>
+      </div>
+    ))}
+    <p class="center" style="margin-top:1.5rem">All code on <a href={site.links.github}>GitHub</a>. Publications on <a href={site.links.bibliography}>NCBI</a> and <a href={site.links.orcid}>ORCID</a>.</p>
   </section>
+<style>
+  .sci { margin-bottom: 1.5rem; }
+  .sci-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .sci-figs img { width: 100%; height: auto; background: #fff; border: 1px solid #0001; }
+  .sci-figs figcaption { font-size: .85rem; margin-top: .4rem; }
+</style>
 </Base>

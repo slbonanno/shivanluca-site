@@ -135,24 +135,56 @@
   ],
   "science": [
     {
-      "title": "Phage panning NGS on whole cells",
-      "repo": "glp-1r-phage-ngs",
-      "summary": "Round-by-round enrichment analysis of multi-round whole-cell phage panning against GLP-1R on CHO cells."
-    },
-    {
-      "title": "FBC-seq reanalysis",
-      "repo": "myeloma-mabs-fbc-seq",
-      "summary": "Reanalysis of published whole-cell phage panning sequencing for myeloma antibodies (GEO GSE222897)."
-    },
-    {
-      "title": "mGluR expression across brain single-cell atlases",
+      "title": "mGluR expression across the mouse brain",
       "repo": "mglurs-brain-sc-datasets",
-      "summary": "A catalog of public brain single-cell and single-nucleus RNA-seq datasets, mapping GRM1 to GRM8 expression."
+      "summary": "Where the eight metabotropic glutamate receptors (Grm1 to Grm8) are expressed, by fine cell type and brain region, in the Allen Whole Mouse Brain single-cell atlas, with a focus on circuits relevant to depression and Parkinson's disease.",
+      "figs": [
+        {
+          "src": "/images/science/mglur-umap-aca.jpg",
+          "alt": "UMAPs of Grm1 to Grm8 expression across anterior cingulate cells",
+          "caption": "Grm1 to Grm8 expression across about 103,000 anterior cingulate cells."
+        },
+        {
+          "src": "/images/science/mglur-region-heatmap.jpg",
+          "alt": "Heatmap of Grm1 to Grm8 expression in glutamatergic and GABAergic neurons across brain regions",
+          "caption": "Grm1 to Grm8 in glutamatergic and GABAergic neurons of the focus regions."
+        }
+      ]
     },
     {
       "title": "Antigenic space of GPCR extracellular loops",
       "repo": "gpcr-ecl-antigenic-space",
-      "summary": "Scoring Class A GPCR extracellular loops and N-termini for phage-display feasibility."
+      "summary": "How much distinct antibody-accessible surface the N-terminus and extracellular loops offer across the Class A GPCR repertoire, and which loops suit peptide display versus cell-surface formats.",
+      "figs": [
+        {
+          "src": "/images/science/gpcr-diversity.jpg",
+          "alt": "Physicochemical and sequence diversity of GPCR N-termini and extracellular loops",
+          "caption": "Sequence and physicochemical diversity of the N-terminus and ECL1 to ECL3."
+        },
+        {
+          "src": "/images/science/gpcr-displayability.jpg",
+          "alt": "Display tractability and recommended construct format per loop",
+          "caption": "Display tractability and recommended construct format per loop."
+        }
+      ]
+    },
+    {
+      "title": "Whole-cell phage panning NGS (FBC-seq)",
+      "repo": "myeloma-mabs-fbc-seq",
+      "summary": "Reanalysis of published Fab-phage panning on myeloma cell lines versus healthy PBMCs (Cyr, Wilson et al., J Mol Biol 2023; GEO GSE222897): HCDR3 counts and differential enrichment to call myeloma-specific binders.",
+      "figs": [
+        {
+          "src": "/images/science/fbc-panning.jpg",
+          "alt": "Schematic of two-round FBC-seq panning",
+          "caption": "Panning design: two rounds on cells, round 2 sequenced."
+        }
+      ]
+    },
+    {
+      "title": "Round-by-round phage panning analysis",
+      "repo": "glp-1r-phage-ngs",
+      "summary": "A Python pipeline for per-clone enrichment, target-versus-parental specificity and diversity collapse across panning rounds. Validated on simulated data; built to take real count tables.",
+      "figs": []
     }
   ],
   "testimonials": [
