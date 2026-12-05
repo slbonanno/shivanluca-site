@@ -145,7 +145,7 @@
           {
             "title": "Perturb-CITE-seq in melanoma (Frangieh et al. 2021)",
             "repo": "perturb-cite-seq-frangieh2021-gxe",
-            "summary": "The data are about 218,000 melanoma cells from a pooled CRISPR knockout screen (248 targets) in three settings: untreated, interferon-gamma, and T-cell co-culture, read out by RNA and a 20-antibody surface panel. The question was which knockouts change their effect depending on the immune setting. Ranking knockouts by how much their expression signature grows under interferon-gamma, the top five were the interferon pathway itself (STAT1, IFNGR2, JAK2, IFNGR1, JAK1), recovered without being told to look.",
+            "summary": "A pooled CRISPR knockout screen of about 218,000 melanoma cells (248 targets) in three settings: untreated, interferon-gamma, and T-cell co-culture, read out by RNA and a 20-antibody surface panel. The question was which knockouts change their effect depending on the immune setting. Ranking knockouts by how much their expression signature grows under interferon-gamma, the top five were the interferon pathway itself (STAT1, IFNGR2, JAK2, IFNGR1, JAK1), recovered organically through analysis.",
             "figs": [
               {
                 "src": "/images/science/frangieh-embedding.jpg",
@@ -163,7 +163,7 @@
           {
             "title": "CRISPRa Perturb-seq in K562 cells (Norman et al. 2019)",
             "repo": "perturb-seq-norman2019",
-            "summary": "The data are about 102,000 K562 leukemia cells after QC, each carrying CRISPR activation of one of 105 genes. The question was which activated genes push cells into distinct states and which share downstream programs. Clustering cells without using the perturbation labels still showed that activating CEBPA, CEBPB or CEBPE drives cells toward a myeloid-like state, and grouping the genes by their expression signatures yielded clusters with shared biology.",
+            "summary": "About 102,000 K562 leukemia cells after QC, each carrying CRISPR activation of one of 105 genes. The question was which activated genes push cells into distinct states and which share downstream programs. Clustering cells without using the perturbation labels still showed that activating CEBPA, CEBPB or CEBPE drives cells toward a myeloid-like state, and grouping the genes by their expression signatures yielded clusters with shared biology.",
             "figs": [
               {
                 "src": "/images/science/norman-umap.jpg",
@@ -180,7 +180,7 @@
           {
             "title": "CITE-seq reference mapping in PBMCs",
             "repo": "PBMC-CITE-seq-ADT-azimuth-mapping",
-            "summary": "The data are a 10x Genomics demo of about 10,300 blood immune cells measured for RNA and a lineage antibody panel, mapped onto the 161,764-cell Hao et al. 2021 reference. The question was whether cell types map cleanly from RNA alone and what the protein layer adds. Mapping gave the expected blood composition, and surface CD3 protein identified 189 of 5,980 T cells (3.2%) whose CD3 RNA had dropped out completely.",
+            "summary": "A 10x Genomics demo of about 10,300 blood immune cells measured for RNA and a lineage antibody panel, mapped onto the 161,764-cell Hao et al. 2021 reference. The question was whether cell types map cleanly from RNA alone and what the protein layer adds. Mapping gave the expected blood composition, and surface CD3 protein identified 189 of 5,980 T cells (3.2%) whose CD3 RNA was not detected.",
             "figs": [
               {
                 "src": "/images/science/pbmc-azimuth.jpg",
@@ -201,7 +201,7 @@
         "repo": "tcga-prad-rnaseq-ml-classifier",
         "techniques": "bulk RNA-seq, paired DESeq2, regularized logistic regression, k-means clustering, pathway and transcription-factor activity analysis, Python",
         "wide": true,
-        "summary": "The data are 554 TCGA prostate adenocarcinoma RNA-seq samples (501 tumor, 52 normal, including matched pairs). The questions were which genes separate tumor from normal, whether expression predicts high Gleason grade, and whether tumors fall into subtypes. Known markers (AMACR, PCA3, ERG, KLK3) came back as expected, while an unsupervised tumor split tracked immune and stromal markers rather than grade, most likely reflecting the tumor microenvironment.",
+        "summary": "554 TCGA prostate adenocarcinoma RNA-seq samples (501 tumor, 52 normal, including matched pairs) from the NCI Genomic Data Commons (TCGA-PRAD). The questions were which genes separate tumor from normal, whether expression predicts high Gleason grade, and whether tumors fall into subtypes. Known markers (AMACR, PCA3, ERG, KLK3) came back as expected, while an unsupervised tumor split tracked immune and stromal markers rather than grade, most likely reflecting the tumor microenvironment.",
         "figs": [
           {
             "src": "/images/science/tcga-volcano.jpg",
@@ -216,46 +216,10 @@
         ]
       },
       {
-        "title": "mGluR expression across the mouse brain",
-        "repo": "mglurs-brain-sc-datasets",
-        "techniques": "public single-cell atlas curation, scRNA-seq analysis, Python (scanpy)",
-        "summary": "The data are the Allen Whole Mouse Brain single-cell atlas, subset to regions relevant to depression and Parkinson's disease. The question was where the eight metabotropic glutamate receptors (Grm1 to Grm8) are expressed, by fine cell type and brain region. Maps and heatmaps show their expression across these cell types and regions.",
-        "figs": [
-          {
-            "src": "/images/science/mglur-umap-aca.jpg",
-            "alt": "UMAPs of Grm1 to Grm8 expression across anterior cingulate cells",
-            "caption": "Grm1 to Grm8 expression across about 103,000 anterior cingulate cells."
-          },
-          {
-            "src": "/images/science/mglur-region-heatmap.jpg",
-            "alt": "Heatmap of Grm1 to Grm8 expression in glutamatergic and GABAergic neurons across brain regions",
-            "caption": "Grm1 to Grm8 in glutamatergic and GABAergic neurons of the focus regions."
-          }
-        ]
-      },
-      {
-        "title": "Antigenic space of GPCR extracellular loops",
-        "repo": "gpcr-ecl-antigenic-space",
-        "techniques": "sequence and physicochemical feature analysis, phage-display feasibility scoring, Python",
-        "summary": "The data are the sequences of the N-terminus and extracellular loops across the Class A GPCR repertoire. The question was how much distinct antibody-accessible surface these regions offer. Each loop is scored for diversity and for whether it suits peptide display or a cell-surface format.",
-        "figs": [
-          {
-            "src": "/images/science/gpcr-diversity.jpg",
-            "alt": "Physicochemical and sequence diversity of GPCR N-termini and extracellular loops",
-            "caption": "Sequence and physicochemical diversity of the N-terminus and ECL1 to ECL3."
-          },
-          {
-            "src": "/images/science/gpcr-displayability.jpg",
-            "alt": "Display tractability and recommended construct format per loop",
-            "caption": "Display tractability and recommended construct format per loop."
-          }
-        ]
-      },
-      {
         "title": "Whole-cell phage panning NGS (FBC-seq)",
         "repo": "myeloma-mabs-fbc-seq",
         "techniques": "phage display, Fab library NGS, HCDR3 counting, differential enrichment",
-        "summary": "The data are published Fab-phage panning on myeloma cell lines versus healthy blood cells (Cyr, Wilson et al., J Mol Biol 2023; GEO GSE222897). The question was which antibody clones bind myeloma cells specifically. HCDR3 counts are compared between selections to call myeloma-specific binders.",
+        "summary": "Published Fab-phage panning on myeloma cell lines versus healthy blood cells (Cyr, Wilson et al., J Mol Biol 2023; GEO GSE222897). The question was which antibody clones bind myeloma cells specifically. HCDR3 counts are compared between selections to call myeloma-specific binders.",
         "figs": [
           {
             "src": "/images/science/fbc-panning.jpg",
@@ -263,6 +227,26 @@
             "caption": "Panning design: two rounds on cells, round 2 sequenced."
           }
         ]
+      }
+    ],
+    "inProgress": [
+      {
+        "text": "mGluR expression across the mouse brain",
+        "url": "https://github.com/slbonanno/mglurs-brain-sc-datasets"
+      },
+      {
+        "text": "Antigenic space of GPCR extracellular loops",
+        "url": "https://github.com/slbonanno/gpcr-ecl-antigenic-space"
+      },
+      {
+        "text": "dFB-5HT-expression",
+        "url": "https://github.com/slbonanno/dFB-5HT-expression"
+      },
+      {
+        "text": "labforge: database and wet-to-dry-lab architecture for agentic, effortless sample metadata tracking and creation of files to streamline workflows across multiple instruments"
+      },
+      {
+        "text": "TF and multi-omic genomic \"landscape\" analysis for factors of interest"
       }
     ]
   },

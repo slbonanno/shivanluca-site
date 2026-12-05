@@ -13,7 +13,18 @@ const pubs = site.publications;
       <p class="sci-links"><a href={site.links.cv}>CV (PDF)</a> <a href={site.links.linkedin}>LinkedIn</a> <a href={site.links.github}>GitHub</a> <a href="#publications">Publications</a></p>
     </div>
   </section>
-  <section class="container" style="padding-bottom:2rem">
+  <section class="container" id="publications" style="padding-bottom:1.5rem;scroll-margin-top:5rem">
+    <div class="panel white">
+      <h2>Publications</h2>
+      <ul class="pubs">
+        {pubs.map(([yr, au, ti, jr, url]) => (
+          <li>{au.split(', ').map((a, i, arr) => <><span class={a.startsWith('Bonanno') ? 'me' : ''}>{a}</span>{i < arr.length - 1 ? ', ' : ''}</>)} ({yr}). {ti}. <em>{jr}</em>. <a href={url}>{url.replace('https://doi.org/', 'doi:')}</a></li>
+        ))}
+      </ul>
+      <p>Also on <a href={site.links.bibliography}>NCBI</a> and <a href={site.links.orcid}>ORCID</a>.</p>
+    </div>
+  </section>
+  <section class="container" style="padding-bottom:1.5rem">
     {sci.projects.map((p) => (
       <div class="panel white sci">
         <h2>{p.title}</h2>
@@ -23,27 +34,24 @@ const pubs = site.publications;
             <h3>{v.title}</h3>
             <p>{v.summary}</p>
             <div class={v.wide ? "sci-figs one" : "sci-figs"}>{v.figs.map((f) => <figure><img src={f.src} alt={f.alt} /><figcaption>{f.caption}</figcaption></figure>)}</div>
-            <p><a href={`${site.links.github}/${v.repo}`}>Code and details on GitHub</a></p>
+            <p><a href={`${site.links.github}/${v.repo}`}>Code, workflow, and additional figures on GitHub</a></p>
           </div>
         )) : (
           <>
             <p>{p.summary}</p>
             <div class={p.wide ? 'sci-figs one' : 'sci-figs'}>{p.figs.map((f) => <figure><img src={f.src} alt={f.alt} /><figcaption>{f.caption}</figcaption></figure>)}</div>
-            <p><a href={`${site.links.github}/${p.repo}`}>Code and details on GitHub</a></p>
+            <p><a href={`${site.links.github}/${p.repo}`}>Code, workflow, and additional figures on GitHub</a></p>
           </>
         )}
       </div>
     ))}
   </section>
-  <section class="container" id="publications" style="padding-bottom:4rem;scroll-margin-top:5rem">
+  <section class="container" style="padding-bottom:4rem">
     <div class="panel white">
-      <h2>Publications</h2>
+      <h2>Additional computational projects in progress:</h2>
       <ul class="pubs">
-        {pubs.map(([yr, au, ti, jr, url]) => (
-          <li>{au.split(', ').map((a, i, arr) => <><span class={a.startsWith('Bonanno') ? 'me' : ''}>{a}</span>{i < arr.length - 1 ? ', ' : ''}</>)} ({yr}). {ti}. <em>{jr}</em>. <a href={url}>{url.replace('https://doi.org/', 'doi:')}</a></li>
-        ))}
+        {sci.inProgress.map((x) => <li>{x.url ? <a href={x.url}>{x.text}</a> : x.text}</li>)}
       </ul>
-      <p>Also on <a href={site.links.bibliography}>NCBI</a> and <a href={site.links.orcid}>ORCID</a>.</p>
     </div>
   </section>
 <script>
