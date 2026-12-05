@@ -216,6 +216,24 @@
         ]
       },
       {
+        "title": "Podocyte single-cell RNA-seq: healthy vs diabetic kidney disease",
+        "repo": "podocytes",
+        "techniques": "10x scRNA-seq processing (empty-droplet removal, QC, clustering), subclustering of a rare cell type, marker analysis, R (Seurat)",
+        "summary": "Public 10x scRNA-seq of kidney from three healthy donors and three with diabetic kidney disease (GEO GSE209781), where podocytes are a rare, easily swamped cell type. The question was whether podocytes can be pulled out of whole-kidney data and divided into states, and whether any states track disease. Reclustering the podocyte population alone resolved 12 subclusters, several of them enriched in disease samples, though some are dominated by a single donor and need care before differential expression.",
+        "figs": [
+          {
+            "src": "/images/science/podocyte-subclusters.jpg",
+            "alt": "UMAP of 12 podocyte subclusters",
+            "caption": "Reclustering podocytes alone resolves 12 subclusters."
+          },
+          {
+            "src": "/images/science/podocyte-condition.jpg",
+            "alt": "Healthy versus diabetic kidney disease composition of each podocyte subcluster",
+            "caption": "Healthy versus disease share of each subcluster."
+          }
+        ]
+      },
+      {
         "title": "Whole-cell phage panning NGS (FBC-seq)",
         "repo": "myeloma-mabs-fbc-seq",
         "techniques": "phage display, Fab library NGS, HCDR3 counting, differential enrichment",
