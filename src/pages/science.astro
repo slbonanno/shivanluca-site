@@ -22,13 +22,13 @@ const pubs = site.publications;
           <div class="vig">
             <h3>{v.title}</h3>
             <p>{v.summary}</p>
-            <div class={v.wide ? "sci-figs one" : "sci-figs"}>{v.figs.map((f) => <figure><img src={f.src} alt={f.alt} loading="lazy" /><figcaption>{f.caption}</figcaption></figure>)}</div>
+            <div class={v.wide ? "sci-figs one" : "sci-figs"}>{v.figs.map((f) => <figure><img src={f.src} alt={f.alt} /><figcaption>{f.caption}</figcaption></figure>)}</div>
             <p><a href={`${site.links.github}/${v.repo}`}>Code and details on GitHub</a></p>
           </div>
         )) : (
           <>
             <p>{p.summary}</p>
-            <div class={p.wide ? 'sci-figs one' : 'sci-figs'}>{p.figs.map((f) => <figure><img src={f.src} alt={f.alt} loading="lazy" /><figcaption>{f.caption}</figcaption></figure>)}</div>
+            <div class={p.wide ? 'sci-figs one' : 'sci-figs'}>{p.figs.map((f) => <figure><img src={f.src} alt={f.alt} /><figcaption>{f.caption}</figcaption></figure>)}</div>
             <p><a href={`${site.links.github}/${p.repo}`}>Code and details on GitHub</a></p>
           </>
         )}
@@ -46,6 +46,11 @@ const pubs = site.publications;
       <p>Also on <a href={site.links.bibliography}>NCBI</a> and <a href={site.links.orcid}>ORCID</a>.</p>
     </div>
   </section>
+<script>
+  const go = () => { const h = location.hash; if (h) document.querySelector(h)?.scrollIntoView(); };
+  window.addEventListener('load', () => { go(); setTimeout(go, 400); });
+  document.querySelector('a[href="#publications"]')?.addEventListener('click', () => { setTimeout(go, 150); setTimeout(go, 600); });
+</script>
 <style>
   .sci { margin-bottom: 1.5rem; }
   .tech { font-size: .95rem; }
