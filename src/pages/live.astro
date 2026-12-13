@@ -16,6 +16,13 @@ const slots = site.gallery.length ? site.gallery : Array.from({ length: 8 }, () 
     </div>
   </section>
 
+  <section class="container band" id="venues" style="scroll-margin-top:5rem">
+    <h2 class="center">Where I've played</h2>
+    <div class="venues">
+      {site.venueList.map(([h, items]) => (<div><h3>{h}</h3><ul>{items.map((v) => <li>{v}</li>)}</ul></div>))}
+    </div>
+  </section>
+
   <section class="container" aria-label="Photos">
     <ul class="gallery">
       {slots.map((g, i) => (
@@ -73,6 +80,9 @@ const slots = site.gallery.length ? site.gallery : Array.from({ length: 8 }, () 
   .lb-nav { display: flex; justify-content: center; gap: 1rem; margin-top: 0.75rem; }
   .lb-nav button { background: #fff; color: var(--ink); border: 0; padding: 0.5rem 1rem; font: 500 1rem var(--body); cursor: pointer; }
   .center { text-align: center; color: var(--sky); }
+  .venues { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.5rem 2rem; }
+  .venues h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+  .venues ul { list-style: none; margin: 0; padding: 0; font-size: .95rem; line-height: 1.55; }
   .cal { background: #fff; color: var(--ink); padding: 1.5rem 2rem; border-radius: 10px; box-shadow: 0 0 22px rgba(163,173,200,.55); }
   .gcal { width: 100%; height: 38rem; border: 0; }
   .cal-note { margin: 1rem 0 0; }

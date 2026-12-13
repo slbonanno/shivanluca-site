@@ -465,7 +465,7 @@
       "alt": "Singing in a dim club with an acoustic guitar"
     }
   ],
-  "pastVenues": "Bay Street, Rivian, Kaiser, Sprouts, country clubs, Hotel Shattuck, Menlo Tavern, and the El Cerrito, Emeryville, Diablo Valley and San Mateo farmers markets",
+  "pastVenues": "Bay Street, Rivian, Kaiser, Sprouts, country clubs, Hotel Shattuck, Menlo Tavern, and the El Cerrito, Emeryville, Diablo Valley and San Mateo farmers markets (full list below)",
   "wedding": {
     "packages": [
       {
@@ -629,6 +629,103 @@
       "An optical neuron-astrocyte proximity assay at synaptic distance scales",
       "Neuron 98(1)",
       "https://doi.org/10.1016/j.neuron.2018.03.003"
+    ]
+  ],
+  "venueList": [
+    [
+      "Farmers markets, Bay Area",
+      [
+        "El Cerrito Farmers' Market",
+        "North Beach Farmers Market, San Francisco",
+        "Outer Sunset Farmers Market, San Francisco",
+        "Emeryville Farmers' Market",
+        "Downtown San Mateo Farmers' Market",
+        "Diablo Valley Farmers Market, Walnut Creek",
+        "De Anza College Farmers Market, Cupertino"
+      ]
+    ],
+    [
+      "Festivals, markets and community events",
+      [
+        "Dublin Harvest Fair",
+        "Half Moon Bay Pumpkin Festival",
+        "Le Grand Marché holiday fair, San Francisco",
+        "SPARK social cider fest, San Francisco",
+        "Bay Street Spring Jubilee, Emeryville",
+        "Bay Street holiday event, Emeryville",
+        "Maker's Market, Mill Valley",
+        "Local Roots Pop Up Market, Campbell",
+        "Kensington Park'd family event",
+        "Music on the Plaza, Menlo Park"
+      ]
+    ],
+    [
+      "Hotels, restaurants, bars and cafes",
+      [
+        "Hotel Shattuck Plaza, Berkeley",
+        "Menlo Tavern, Menlo Park",
+        "The Brisbane Inn, Brisbane",
+        "Q Specialty Coffee, San Francisco",
+        "Music City, San Francisco",
+        "The Shop Pizza + Cocktails, San Diego",
+        "Black Angus, Montclair and Ventura",
+        "The Griffin Club, Los Angeles",
+        "Menlo Tavern",
+        "The London Hotel",
+        "The Lodge at Malibu Lake",
+        "Diablo Country Club"
+      ]
+    ],
+    [
+      "Wineries and breweries",
+      [
+        "Davis Estates Winery, Calistoga",
+        "Sentivo Vineyards, Shingle Springs",
+        "Leisure Street Winery, Livermore",
+        "Wine Girl, Napa",
+        "Headyworks Brewing, Livermore",
+        "Barebottle Brewing, Walnut Creek",
+        "South Coast Winery",
+        "Bel Vino",
+        "Ire at Churon Winery"
+      ]
+    ],
+    [
+      "Corporate and brand events",
+      [
+        "Rivian",
+        "Kaiser Permanente",
+        "Dine Brands",
+        "Sprouts Farmers Market",
+        "EAH Housing",
+        "Alfa Tech",
+        "DUER",
+        "HD Buttercup",
+        "Porsche Sprint Challenge West, Monterey",
+        "Stephen Silver Fine Jewelry, Menlo Park"
+      ]
+    ],
+    [
+      "Southern California farmers markets and street",
+      [
+        "Hollywood Park Farmers Market",
+        "La Mirada Farmers Market",
+        "Mt. SAC Farmers Market, Walnut",
+        "Laguna Hills Farmers Market",
+        "Gardena Farmers Market",
+        "Westwood Village Farmers Market",
+        "3rd Street Promenade, Santa Monica"
+      ]
+    ],
+    [
+      "Weddings, private parties and other",
+      [
+        "Albertson Wedding Chapel",
+        "Primo Coast Village RV Resort, Pismo Beach",
+        "Silverado Memory Care, Berkeley",
+        "The New Parkway Theater, Berkeley",
+        "Weddings, birthdays, showers and house parties across California"
+      ]
     ]
   ]
 }
